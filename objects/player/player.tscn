@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ifb30o13axld"]
+
+[ext_resource type="SpriteFrames" uid="uid://1pu4r2tyus37" path="res://assets/sprites/squid_player.ase" id="1_eqqp1"]
+[ext_resource type="Script" uid="uid://xkb7b7e45fh8" path="res://objects/player/player.gd" id="1_g7ett"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epxsd"]
+size = Vector2(14, 14)
+
+[node name="Player" type="CharacterBody2D" unique_id=2120837494 groups=["player"]]
+script = ExtResource("1_g7ett")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1693856574]
+sprite_frames = ExtResource("1_eqqp1")
+animation = &"walk_u"
+frame_progress = 0.85982406
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=604687]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_epxsd")
