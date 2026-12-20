@@ -7,22 +7,20 @@ enum {
 	CONTROL_DEVICE_JOY
 }
 
-@export var player_speed: float = 100.0
+@export var player_speed: float = 130.0
+@export var boost_damping: float = 0.94
+@export var boost_accel_factor: float = 0.16
+@export var boost_collision_restitution: float = 0.7
 
 var aim_dir := Vector2(1.0, 0.0)
+var is_boosting := false
 
 var _control_mode: int = CONTROL_DEVICE_KBM
-var _mouse_position: Vector2 = Vector2(0.0, 0.0)
 
-var _dbg_line: Line2D
+@onready var _aim_indicator: MeshInstance2D = $"AimIndicator"
 
 func _ready() -> void:
-	_dbg_line = Line2D.new()
-	_dbg_line.add_point(Vector2(0.0, 0.0))
-	_dbg_line.add_point(Vector2(16.0, 0.0))
-	_dbg_line.default_color = Color(1.0, 0.0, 0.0)
-	_dbg_line.width = 1
-	add_child(_dbg_line)
+	pass
 
 
 # Update the currently used control device (kbm or joypad) from the source of
@@ -47,18 +45,59 @@ func _physics_process(delta: float) -> void:
 			var viewport := get_viewport()
 			var mvec := (viewport.get_mouse_position()
 					- viewport.get_visible_rect().get_center())
-			if mvec:
+			mvec /= 50.0
+			if mvec.length_squared() > 1.0:
 				aim_dir = mvec.normalized()
 			else:
-				aim_dir = Vector2(0.0, 0.0)
+				aim_dir = mvec
 		
 		CONTROL_DEVICE_JOY:
 			aim_dir = Input.get_vector(
 					"aim_left", "aim_right", "aim_up", "aim_down")
 	
-	velocity = move_vec * player_speed
-	move_and_slide()
+	# Apply kinematics.
+	if Input.is_action_pressed("boost"):
+		is_boosting = true
+		velocity += move_vec * player_speed * boost_accel_factor
+		velocity *= boost_damping
+	else:
+		is_boosting = false
+		velocity = move_vec * player_speed
+	"texture"
+	_move_and_slide_with_restitution(delta, boost_collision_restitution)
 	
-	_dbg_line.clear_points()
-	_dbg_line.add_point(Vector2(0.0, 0.0))
-	_dbg_line.add_point(aim_dir * 16.0)
+	# Update aim direction display.
+	if aim_dir:
+		_aim_indicator.position = aim_dir.normalized() * 16.0
+
+
+## Emulation of [method CharacterBody2D.move_and_slide] with configurable
+## restitution.
+func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
+	var had_collision := false
+	var desired_pos := global_position + velocity * delta
+	
+	# Move until either the target is reached or velocity is zero.
+	while not (_v2_fuzzy_eq(global_position, desired_pos)
+			or _v2_fuzzy_eq(velocity, Vector2.ZERO)):
+		var col_info := move_and_collide(desired_pos - global_position)
+		if not col_info: break
+		had_collision = true
+		
+		# If there was a collision, snap the target to the line tangent to the
+		# surface. More precisely, calculate the point on the line tangent to
+		# the surface that is closest to the desired position.
+		var col_normal := col_info.get_normal()
+		var col_tangent := Vector2(-col_normal.y, col_normal.x)
+		var motion := desired_pos - global_position
+		desired_pos = motion.dot(col_tangent) * col_tangent + global_position
+		# Reflect velocity off surface.
+		velocity = velocity + (col_normal * col_normal.dot(-velocity)
+				* (1.0 + rstn))
+		# Now, loop to try to move to the new desired position...
+	
+	return had_collision
+
+
+func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:
+	return (a - b).length_squared() < 1e-8

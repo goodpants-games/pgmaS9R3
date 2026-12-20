@@ -1,19 +1,23 @@
 [gd_scene format=3 uid="uid://ifb30o13axld"]
 
-[ext_resource type="SpriteFrames" uid="uid://1pu4r2tyus37" path="res://assets/sprites/squid_player.ase" id="1_eqqp1"]
 [ext_resource type="Script" uid="uid://xkb7b7e45fh8" path="res://objects/player/player.gd" id="1_g7ett"]
+[ext_resource type="SpriteFrames" uid="uid://bf1wmlq3chj3t" path="res://assets/sprites/placeholder_player.ase" id="2_g7ett"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epxsd"]
-size = Vector2(14, 14)
+size = Vector2(14, 10)
+
+[sub_resource type="QuadMesh" id="QuadMesh_epxsd"]
+size = Vector2(3, 3)
 
 [node name="Player" type="CharacterBody2D" unique_id=2120837494 groups=["player"]]
+collision_layer = 2
 script = ExtResource("1_g7ett")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1693856574]
-sprite_frames = ExtResource("1_eqqp1")
-animation = &"walk_u"
-frame_progress = 0.85982406
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1693856574]
+sprite_frames = ExtResource("2_g7ett")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=604687]
-position = Vector2(0, -2)
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=604687]
 shape = SubResource("RectangleShape2D_epxsd")
+
+[node name="AimIndicator" type="MeshInstance2D" parent="." unique_id=1663593440]
+mesh = SubResource("QuadMesh_epxsd")
