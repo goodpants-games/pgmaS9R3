@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dkgrngn8tj5cv" path="res://assets/tilesets/test_tileset.png" id="1_j8ivh"]
 [ext_resource type="PackedScene" uid="uid://ifb30o13axld" path="res://objects/player/player.tscn" id="2_j8ivh"]
 [ext_resource type="Script" uid="uid://dbjyfca6h1sgu" path="res://scenes/camera.gd" id="2_nd71p"]
+[ext_resource type="PackedScene" uid="uid://cgiunfhvmmk3n" path="res://objects/enemy/enemy.tscn" id="4_7ddre"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ddre"]
 texture = ExtResource("1_j8ivh")
@@ -49,3 +50,18 @@ z_as_relative = false
 mesh = SubResource("QuadMesh_epxsd")
 
 [node name="Player" parent="." unique_id=2120837494 instance=ExtResource("2_j8ivh")]
+
+[node name="Enemy" parent="." unique_id=1375275256 instance=ExtResource("4_7ddre")]
+position = Vector2(-54, -103)
+
+[node name="Enemy2" parent="." unique_id=279050673 instance=ExtResource("4_7ddre")]
+position = Vector2(10, -127)
+
+[node name="Enemy3" parent="." unique_id=2112843634 instance=ExtResource("4_7ddre")]
+position = Vector2(70, -87)
+
+[node name="Enemy4" parent="." unique_id=612855114 instance=ExtResource("4_7ddre")]
+position = Vector2(-30, -123)
+
+[node name="Enemy5" parent="." unique_id=914228288 instance=ExtResource("4_7ddre")]
+position = Vector2(25, -89)

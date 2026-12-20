@@ -7,6 +7,12 @@ enum {
 	CONTROL_DEVICE_JOY
 }
 
+const Bullet := preload("res://objects/bullet/bullet.tscn")
+
+@export var bullet_speed: float = 500.0
+@export var fire_cooldown_length: float = 0.15
+
+@export_group("Movement")
 @export var player_speed: float = 130.0
 @export var boost_damping: float = 0.94
 @export var boost_accel_factor: float = 0.16
@@ -15,6 +21,7 @@ enum {
 var aim_dir := Vector2(1.0, 0.0)
 var is_boosting := false
 
+var _fire_cooldown: float = 0.0
 var _control_mode: int = CONTROL_DEVICE_KBM
 
 @onready var _aim_indicator: MeshInstance2D = $"AimIndicator"
@@ -63,8 +70,18 @@ func _physics_process(delta: float) -> void:
 	else:
 		is_boosting = false
 		velocity = move_vec * player_speed
-	"texture"
+	
 	_move_and_slide_with_restitution(delta, boost_collision_restitution)
+	
+	# Pew pew pew.
+	_fire_cooldown = move_toward(_fire_cooldown, 0.0, delta)
+	
+	if _fire_cooldown <= 0.0 and Input.is_action_pressed("fire"):
+		var bullet: CharacterBody2D = Bullet.instantiate()
+		add_sibling(bullet)
+		bullet.global_position = global_position
+		bullet.velocity = aim_dir.normalized() * bullet_speed
+		_fire_cooldown = fire_cooldown_length
 	
 	# Update aim direction display.
 	if aim_dir:
