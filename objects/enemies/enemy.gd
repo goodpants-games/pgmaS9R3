@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var damage: int = 3
+@export var damage: int = 25
 
 func _physics_process(delta: float) -> void:
 	# Move towards the player.

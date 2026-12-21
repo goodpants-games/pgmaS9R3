@@ -11,8 +11,8 @@ const PlayerBullet := preload("res://objects/bullets/player_bullet.tscn")
 # Not to be confused with Fuzzle.
 const MuzzleFlash := preload("res://objects/particles/muzzle_flash.tscn")
 
-@export var max_health: int = 10
-@export var health: int = 10
+@export var max_health: int = 100
+@export var health: int = 100
 
 @export var bullet_speed: float = 600.0
 @export var fire_cooldown_length: float = 0.15
@@ -153,12 +153,12 @@ func take_damage(amount:int) -> void:
 	if _damage_cooldown > 0.0:
 		return
 	
+	_damage_cooldown = damage_cooldown_length
 	health = clampi(health - amount, 0, max_health)
 	
 	emit_signal("player_damaged")
 	_play_sound(_hurt_sound)
 	
-	_damage_cooldown = damage_cooldown_length
 	print("player health: " + str(health))
 
 func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:

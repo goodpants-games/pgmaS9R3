@@ -2,10 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://dkgrngn8tj5cv" path="res://assets/tilesets/test_tileset.png" id="1_j8ivh"]
 [ext_resource type="PackedScene" uid="uid://ifb30o13axld" path="res://objects/player/player.tscn" id="2_j8ivh"]
-[ext_resource type="Script" uid="uid://dbjyfca6h1sgu" path="res://scenes/camera.gd" id="2_nd71p"]
+[ext_resource type="Script" uid="uid://dbjyfca6h1sgu" path="res://scripts/camera.gd" id="2_nd71p"]
 [ext_resource type="PackedScene" uid="uid://cgiunfhvmmk3n" path="res://objects/enemies/enemy.tscn" id="4_7ddre"]
 [ext_resource type="PackedScene" uid="uid://doah718778mme" path="res://objects/enemies/gun_enemy.tscn" id="5_qjeyg"]
 [ext_resource type="Script" uid="uid://dtfpgfancr00v" path="res://scripts/enemy_spawner.gd" id="6_3qnke"]
+[ext_resource type="PackedScene" uid="uid://snclkn72b0xv" path="res://scenes/player_ui.tscn" id="7_wtsjf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ddre"]
 texture = ExtResource("1_j8ivh")
@@ -64,3 +65,7 @@ position = Vector2(8, -225)
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=1814653287]
 script = ExtResource("6_3qnke")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=6716455]
+
+[node name="PlayerGui" parent="CanvasLayer" unique_id=261623156 instance=ExtResource("7_wtsjf")]

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://snclkn72b0xv"]
+
+[ext_resource type="Script" uid="uid://df8imj1iu87pc" path="res://scripts/player_ui.gd" id="1_jkj6h"]
+
+[node name="PlayerGui" type="Control" unique_id=261623156]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jkj6h")
+
+[node name="HealthBack" type="ColorRect" parent="." unique_id=1764916653]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 665.0
+offset_right = 365.0
+offset_bottom = 705.0
+color = Color(1, 1, 1, 0.15686275)
+
+[node name="HealthFront" type="ColorRect" parent="." unique_id=1089395452]
+z_index = 1
+layout_mode = 0
+offset_left = 15.0
+offset_top = 665.0
+offset_right = 365.0
+offset_bottom = 705.0
+color = Color(0.85490197, 0.9764706, 0, 1)
