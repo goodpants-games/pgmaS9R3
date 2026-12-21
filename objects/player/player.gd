@@ -85,6 +85,7 @@ func _physics_process(delta: float) -> void:
 		var flash: Node2D = MuzzleFlash.instantiate()
 		add_child(flash)
 		flash.position = fire_dir * 10.0
+		flash.rotation = randf() * TAU
 		
 		# Spawn the bullet.
 		var bullet = PlayerBullet.instantiate()
