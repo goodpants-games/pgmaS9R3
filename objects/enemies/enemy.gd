@@ -8,9 +8,24 @@ extends CharacterBody2D
 
 ## Damage the player takes when in contact with the enemy.
 @export var contact_damage: int = 1
+## The current health.
+## [br]
+## [b]Note:[/b] Always use [method take_damage] to decrease health, because the
+## enemy won't register death if this field is modified directly.
 @export var health: int = 1
+## The force of the knockback applied when the enemy takes damage.
+@export var knockback_force: float = 20.0
+## The decay multiplier of the knockback velocity. The knockback velocity vector
+## is multiplied by this scalar on every physics tick.
+@export var knockback_decay: float = 0.95
+
+## Velocity used for moving. This should be used for moving the enemy, instead
+## of setting [member CharacterBody2D.velocity] directly, since that member is
+## modified by internal enemy code for knock-back.
+var move_velocity: Vector2
 
 var _area_2d: Area2D
+var _knockback_vel := Vector2(0.0, 0.0)
 
 func _init() -> void:
 	collision_layer = 2 # "Actor" layer
@@ -34,9 +49,22 @@ func _ready() -> void:
 	_area_2d.body_exited.connect(_on_body_exited)
 
 
-## Decrease [member health] by the given [code]dmg[/code]. If health hits 0,
+func _physics_process(delta: float) -> void:
+	velocity = move_velocity + _knockback_vel
+	_knockback_vel *= knockback_decay
+	move_and_slide()
+	
+	for body in _area_2d.get_overlapping_bodies():
+		if body.is_in_group("player"):
+			body.take_damage(contact_damage)
+
+
+## Decrease [member health] by the [param dmg], applying knockback in the
+## direction of [param hit_dir] (if its length is non-zero). If health hits 0,
 ## the enemy dies. Returns the new amount of health.
-func take_damage(dmg: int) -> int:
+func take_damage(dmg: int, hit_dir: Vector2) -> int:
+	if hit_dir:
+		_knockback_vel = hit_dir.normalized() * knockback_force
 	health -= dmg
 	if health <= 0:
 		_die()
@@ -45,14 +73,7 @@ func take_damage(dmg: int) -> int:
 
 func on_projectile_contact(proj: Node2D) -> void:
 	proj.queue_free()
-	take_damage(1)
-
-
-## Apply contact damage to the any overlapping players.
-func _apply_contact_damage() -> void:
-	for body in _area_2d.get_overlapping_bodies():
-		if body.is_in_group("player"):
-			body.take_damage(contact_damage)
+	take_damage(1, proj.velocity)
 
 
 ## Called when the enemy is dead. The default operation is to call

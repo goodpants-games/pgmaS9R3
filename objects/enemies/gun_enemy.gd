@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 	# Move slowly but surely to player.
 	var dir_to_player: Vector2 = player.global_position - global_position
 	if dir_to_player: dir_to_player = dir_to_player.normalized()
-	velocity = dir_to_player * 16.0
+	move_velocity = dir_to_player * 16.0
 	
 	# Fire ring of bullets every once in a while.
 	if _shoot_cooldown <= 0.0:
@@ -39,8 +39,7 @@ func _physics_process(delta: float) -> void:
 	
 	_shoot_cooldown -= delta
 	
-	_apply_contact_damage()
-	move_and_slide()
+	super._physics_process(delta)
 
 
 func _shoot_bullet(vel: Vector2) -> void:
