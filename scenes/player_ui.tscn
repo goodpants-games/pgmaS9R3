@@ -11,19 +11,26 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jkj6h")
 
-[node name="HealthBack" type="ColorRect" parent="." unique_id=1764916653]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 665.0
-offset_right = 365.0
-offset_bottom = 705.0
-color = Color(1, 1, 1, 0.15686275)
+[node name="Control" type="Control" parent="." unique_id=1801009590]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
 
-[node name="HealthFront" type="ColorRect" parent="." unique_id=1089395452]
+[node name="HealthFront" type="ColorRect" parent="Control" unique_id=1089395452]
 z_index = 1
 layout_mode = 0
-offset_left = 15.0
-offset_top = 665.0
-offset_right = 365.0
-offset_bottom = 705.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 116.0
+offset_bottom = -10.0
 color = Color(0.85490197, 0.9764706, 0, 1)
+
+[node name="HealthBack" type="ColorRect" parent="Control" unique_id=1764916653]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 116.0
+offset_bottom = -10.0
+color = Color(0.11489687, 0.1148968, 0.11489674, 1)
