@@ -17,6 +17,8 @@ const MuzzleFlash := preload("res://objects/particles/muzzle_flash.tscn")
 @export var bullet_speed: float = 600.0
 @export var fire_cooldown_length: float = 0.15
 
+@export var damage_cooldown_length: float = 0.3
+
 @export_group("Movement")
 @export var player_speed: float = 130.0
 @export var boost_damping: float = 0.94
@@ -29,6 +31,7 @@ var is_boosting := false
 var _fire_cooldown: float = 0.0
 var _control_mode: int = CONTROL_DEVICE_KBM
 
+var _damage_cooldown: float = 0.0
 var _hurt_sound := preload("res://assets/sounds/hurt.wav")
 
 # when the player gets damaged i want the camera to shake or something based on how much damage the player recieved
@@ -57,6 +60,9 @@ func _physics_process(delta: float) -> void:
 	if health == 0:
 		print("player dead")
 		queue_free()
+	
+	# Calculate damage cooldown.
+	_damage_cooldown = move_toward(_damage_cooldown, 0, delta)
 		
 	# Calculate the move direction.
 	var move_vec := Input.get_vector(
@@ -144,14 +150,17 @@ func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
 
 
 func on_projectile_contact(proj: Node2D) -> void:
-	# Take damage.
-	damage_player(proj.damage)
+	take_damage(proj.damage)
 
-func damage_player(amount:int) -> void:
+func take_damage(amount:int) -> void:
+	if _damage_cooldown > 0.0:
+		return
+	
 	health -= amount
 	emit_signal("player_damaged")
 	_play_sound(_hurt_sound)
 	
+	_damage_cooldown = damage_cooldown_length
 	print("player health: " + str(health))
 
 func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:

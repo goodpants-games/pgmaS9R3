@@ -17,6 +17,7 @@ sprite_frames = ExtResource("1_5y7ac")
 shape = SubResource("CircleShape2D_c45k8")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=462451215]
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1913458418]
 shape = SubResource("CircleShape2D_c45k8")
