@@ -127,5 +127,9 @@ func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
 	return had_collision
 
 
+func on_projectile_contact(proj: Node2D) -> void:
+	queue_free()
+
+
 func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:
 	return (a - b).length_squared() < 1e-8

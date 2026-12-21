@@ -17,6 +17,6 @@ func _physics_process(delta: float) -> void:
 	_cam_origin += (player.global_position - _cam_origin) * 0.15
 	#_cam_origin = _player.global_position
 	
-	var desired_offset: Vector2 = player.aim_dir * 30.0
+	var desired_offset: Vector2 = player.aim_dir * 40.0
 	_aim_offset += (desired_offset - _aim_offset) * 0.1
 	global_position = _cam_origin + round(_aim_offset)
