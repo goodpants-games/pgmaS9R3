@@ -1,24 +1,77 @@
+class_name Enemy
 extends CharacterBody2D
+## Base class for an enemy.
+## 
+## Each enemy should have one child [CollisionShape2D]
+## named "Collision". This node will be cloned for a code-constructed Area2D
+## used for detecting collision with other bodies.
 
-@export var damage: int = 3
+## Damage the player takes when in contact with the enemy.
+@export var contact_damage: int = 1
+@export var health: int = 1
 
-func _physics_process(delta: float) -> void:
-	# Move towards the player.
-	var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
-	if player:
-		var dvec := player.global_position - global_position
-		velocity = dvec.normalized() * 80.0
-		
-		if $Area2D.overlaps_body(player):
-			player.take_damage(damage)
+var _area_2d: Area2D
+
+func _init() -> void:
+	collision_layer = 2 # "Actor" layer
+	collision_mask = 1 # "Main" layer
+
+
+## Call when the [Node2D] is ready. This sets up the node for entity contact
+## detection.
+func _ready() -> void:
+	# Create Area2D+CollisionShape2D used for entity detection.
+	var shape_node := CollisionShape2D.new()
+	shape_node.shape = $Collision.shape
 	
-	move_and_slide()
+	_area_2d = Area2D.new()
+	_area_2d.collision_layer = 0
+	_area_2d.collision_mask = 6 # "Actor" | "Projectile" layers
+	
+	add_child(_area_2d)
+	_area_2d.add_child(shape_node)
+	_area_2d.body_entered.connect(_on_body_entered)
+	_area_2d.body_exited.connect(_on_body_exited)
+
+
+## Decrease [member health] by the given [code]dmg[/code]. If health hits 0,
+## the enemy dies. Returns the new amount of health.
+func take_damage(dmg: int) -> int:
+	health -= dmg
+	if health <= 0:
+		_die()
+	return health
+
 
 func on_projectile_contact(proj: Node2D) -> void:
-	queue_free()
 	proj.queue_free()
+	take_damage(1)
 
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		pass # i moved this up to physics process so the player takes constant damage
+## Apply contact damage to the any overlapping players.
+func _apply_contact_damage() -> void:
+	for body in _area_2d.get_overlapping_bodies():
+		if body.is_in_group("player"):
+			body.take_damage(contact_damage)
+
+
+## Called when the enemy is dead. The default operation is to call
+## [method Node.queue_free].
+func _die() -> void:
+	queue_free()
+
+
+## Handler for when an actor or projectile begins to overlap with this one.
+## The default operation is to call a method called
+## [code]on_enemy_contact_begun[/code] on the contacted body, if it exists.
+func _on_body_entered(body: Node2D) -> void:
+	if body.has_method("on_enemy_contact_begun"):
+		body.on_enemy_contact_begun(self)
+
+
+## Handler for when an actor or projectile stops overlapping with this one.
+## The default operation is to call a method called
+## [code]on_enemy_contact_ended[/code] on the contacted body, if it exists.
+func _on_body_exited(body: Node2D) -> void:
+	if body.has_method("on_enemy_contact_ended"):
+		body.on_enemy_contact_ended(self)

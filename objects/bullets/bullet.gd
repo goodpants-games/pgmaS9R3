@@ -7,7 +7,9 @@ var collision_radius: float:
 	set(v):
 		_col_shape.radius = v
 
+## Damage performed to the player on contact.
 var damage: int = 1
+## Seconds that remain until the bullet disappears.
 var life: float = 1.0
 
 var _col_shape: CircleShape2D

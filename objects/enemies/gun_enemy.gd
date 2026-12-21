@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Enemy
 
 const SHOOT_COOLDOWN_LENGTH: float = 0.6
 const Bullet := preload("res://objects/bullets/basic_bullet.tscn")
@@ -39,6 +39,7 @@ func _physics_process(delta: float) -> void:
 	
 	_shoot_cooldown -= delta
 	
+	_apply_contact_damage()
 	move_and_slide()
 
 
@@ -50,12 +51,3 @@ func _shoot_bullet(vel: Vector2) -> void:
 	bullet.collision_radius = 3.0
 	bullet.global_position = global_position
 	bullet.velocity = vel
-
-func on_projectile_contact(proj: Node2D) -> void:
-	queue_free()
-	proj.queue_free()
-
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		body.queue_free()

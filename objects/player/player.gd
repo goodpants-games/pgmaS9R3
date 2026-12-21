@@ -149,6 +149,7 @@ func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
 func on_projectile_contact(proj: Node2D) -> void:
 	take_damage(proj.damage)
 
+
 func take_damage(amount:int) -> void:
 	if _damage_cooldown > 0.0:
 		return
