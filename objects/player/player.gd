@@ -7,9 +7,11 @@ enum {
 	CONTROL_DEVICE_JOY
 }
 
-const Bullet := preload("res://objects/bullet/bullet.tscn")
+const PlayerBullet := preload("res://objects/bullets/player_bullet.tscn")
+# Not to be confused with Fuzzle.
+const MuzzleFlash := preload("res://objects/particles/muzzle_flash.tscn")
 
-@export var bullet_speed: float = 500.0
+@export var bullet_speed: float = 600.0
 @export var fire_cooldown_length: float = 0.15
 
 @export_group("Movement")
@@ -73,12 +75,21 @@ func _physics_process(delta: float) -> void:
 	
 	_move_and_slide_with_restitution(delta, boost_collision_restitution)
 	
-	# Pew pew pew.
+	# Pew pew pew
 	_fire_cooldown = move_toward(_fire_cooldown, 0.0, delta)
 	
 	if _fire_cooldown <= 0.0 and Input.is_action_pressed("fire"):
-		var bullet: CharacterBody2D = Bullet.instantiate()
+		var fire_dir := aim_dir.normalized()
+		
+		# Create the muzzle flash.
+		var flash: Node2D = MuzzleFlash.instantiate()
+		add_child(flash)
+		flash.position = fire_dir * 10.0
+		
+		# Spawn the bullet.
+		var bullet = PlayerBullet.instantiate()
 		add_sibling(bullet)
+		bullet.look_at(aim_dir)
 		bullet.global_position = global_position
 		bullet.velocity = aim_dir.normalized() * bullet_speed
 		_fire_cooldown = fire_cooldown_length

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cshta54x2nanv"]
+
+[ext_resource type="Script" uid="uid://ch2cxqyub4bhy" path="res://objects/bullets/player_bullet.gd" id="1_y6unx"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_c45k8"]
+size = Vector2(6, 6)
+
+[node name="Player" type="CharacterBody2D" unique_id=179018474 groups=["projectile"]]
+collision_layer = 4
+script = ExtResource("1_y6unx")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1535076703]
+modulate = Color(0.99, 0.08249998, 0, 1)
+mesh = SubResource("QuadMesh_c45k8")

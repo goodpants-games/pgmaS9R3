@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://r4bea68r5wxn"]
+
+[ext_resource type="Script" uid="uid://f3fburawyiwa" path="res://objects/particles/muzzle_flash.gd" id="1_pymcu"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_epxsd"]
+size = Vector2(8, 8)
+
+[node name="MuzzleFlash" type="Node2D" unique_id=2143514193]
+z_index = 10
+z_as_relative = false
+script = ExtResource("1_pymcu")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1929175957]
+rotation = 0.7853982
+mesh = SubResource("QuadMesh_epxsd")

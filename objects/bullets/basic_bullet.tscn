@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://diacal0sqxfv7"]
+
+[ext_resource type="Script" uid="uid://ojt355j1yqrq" path="res://objects/bullets/bullet.gd" id="1_ofkrt"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_c45k8"]
+size = Vector2(5, 5)
+
+[node name="Bullet" type="CharacterBody2D" unique_id=179018474 groups=["projectile"]]
+collision_layer = 4
+script = ExtResource("1_ofkrt")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1535076703]
+mesh = SubResource("QuadMesh_c45k8")

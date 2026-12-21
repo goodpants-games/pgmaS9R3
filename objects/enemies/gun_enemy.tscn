@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://doah718778mme"]
+
+[ext_resource type="Script" uid="uid://daqq37256sl0n" path="res://objects/enemies/gun_enemy.gd" id="1_36gub"]
+[ext_resource type="SpriteFrames" uid="uid://57dcwsvqa1d5" path="res://assets/sprites/enemy2.ase" id="1_5627t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_epxsd"]
+radius = 6.0
+
+[node name="GunEnemy" type="CharacterBody2D" unique_id=590275693]
+collision_layer = 2
+script = ExtResource("1_36gub")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2061848645]
+sprite_frames = ExtResource("1_5627t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=386997085]
+shape = SubResource("CircleShape2D_epxsd")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=668723587]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1384996792]
+shape = SubResource("CircleShape2D_epxsd")
