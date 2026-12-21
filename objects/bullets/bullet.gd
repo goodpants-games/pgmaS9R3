@@ -7,9 +7,10 @@ var collision_radius: float:
 	set(v):
 		_col_shape.radius = v
 
-var _col_shape: CircleShape2D
-
 var damage: int = 1
+var life: float = 1.0
+
+var _col_shape: CircleShape2D
 
 func _init() -> void:
 	add_to_group("projectiles")
@@ -40,6 +41,10 @@ func _init() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	life -= delta
+	if life <= 0.0:
+		queue_free()
+	
 	if move_and_collide(velocity * delta):
 		queue_free()
 
