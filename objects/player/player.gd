@@ -11,6 +11,9 @@ const PlayerBullet := preload("res://objects/bullets/player_bullet.tscn")
 # Not to be confused with Fuzzle.
 const MuzzleFlash := preload("res://objects/particles/muzzle_flash.tscn")
 
+@export var max_health: int = 10
+@export var health: int = 10
+
 @export var bullet_speed: float = 600.0
 @export var fire_cooldown_length: float = 0.15
 
@@ -25,6 +28,11 @@ var is_boosting := false
 
 var _fire_cooldown: float = 0.0
 var _control_mode: int = CONTROL_DEVICE_KBM
+
+var _hurt_sound := preload("res://assets/sounds/hurt.wav")
+
+# when the player gets damaged i want the camera to shake or something based on how much damage the player recieved
+signal player_damaged(damage:int)
 
 @onready var _aim_indicator: MeshInstance2D = $"AimIndicator"
 
@@ -43,6 +51,13 @@ func _input(event: InputEvent) -> void:
 
 # Update game physics and logic.
 func _physics_process(delta: float) -> void:
+	# Calculate health.
+	health = clampi(health, 0, max_health)
+	
+	if health == 0:
+		print("player dead")
+		queue_free()
+		
 	# Calculate the move direction.
 	var move_vec := Input.get_vector(
 			"move_left", "move_right",
@@ -129,8 +144,22 @@ func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
 
 
 func on_projectile_contact(proj: Node2D) -> void:
-	queue_free()
+	# Take damage.
+	damage_player(proj.damage)
 
+func damage_player(amount:int) -> void:
+	health -= amount
+	emit_signal("player_damaged")
+	_play_sound(_hurt_sound)
+	
+	print("player health: " + str(health))
 
 func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:
 	return (a - b).length_squared() < 1e-8
+
+func _play_sound(sound) -> void:
+	var stream_player:AudioStreamPlayer = AudioStreamPlayer.new()
+	add_sibling(stream_player)
+	stream_player.stream = sound
+	stream_player.play()
+	stream_player.connect("finished", stream_player.queue_free)

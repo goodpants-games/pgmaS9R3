@@ -9,6 +9,8 @@ var collision_radius: float:
 
 var _col_shape: CircleShape2D
 
+var damage: int = 1
+
 func _init() -> void:
 	add_to_group("projectiles")
 	
