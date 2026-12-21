@@ -49,7 +49,7 @@ func _ready() -> void:
 	_area_2d.body_exited.connect(_on_body_exited)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	velocity = move_velocity + _knockback_vel
 	_knockback_vel *= knockback_decay
 	move_and_slide()
