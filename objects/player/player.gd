@@ -34,14 +34,11 @@ var _control_mode: int = CONTROL_DEVICE_KBM
 var _damage_cooldown: float = 0.0
 var _hurt_sound := preload("res://assets/sounds/hurt.wav")
 
-# when the player gets damaged i want the camera to shake or something based on how much damage the player recieved
+# when the player gets damaged i want the camera to shake or something based on
+# how much damage the player recieved
 signal player_damaged(damage:int)
 
 @onready var _aim_indicator: MeshInstance2D = $"AimIndicator"
-
-func _ready() -> void:
-	pass
-
 
 # Update the currently used control device (kbm or joypad) from the source of
 # the latest input.
@@ -118,6 +115,26 @@ func _physics_process(delta: float) -> void:
 		_aim_indicator.position = aim_dir.normalized() * 16.0
 
 
+func on_projectile_contact(proj: Node2D) -> void:
+	proj.queue_free()
+	take_damage(proj.damage)
+
+
+## Decrease [member health] by the given amount. If health hits 0, the player
+## dies.
+func take_damage(amount:int) -> void:
+	if _damage_cooldown > 0.0:
+		return
+	
+	health = clampi(health - amount, 0, max_health)
+	
+	emit_signal("player_damaged")
+	_play_sound(_hurt_sound)
+	
+	_damage_cooldown = damage_cooldown_length
+	print("player health: " + str(health))
+
+
 ## Emulation of [method CharacterBody2D.move_and_slide] with configurable
 ## restitution.
 func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
@@ -146,28 +163,13 @@ func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
 	return had_collision
 
 
-func on_projectile_contact(proj: Node2D) -> void:
-	take_damage(proj.damage)
-
-
-func take_damage(amount:int) -> void:
-	if _damage_cooldown > 0.0:
-		return
-	
-	health = clampi(health - amount, 0, max_health)
-	
-	emit_signal("player_damaged")
-	_play_sound(_hurt_sound)
-	
-	_damage_cooldown = damage_cooldown_length
-	print("player health: " + str(health))
-
-func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:
-	return (a - b).length_squared() < 1e-8
-
 func _play_sound(sound) -> void:
 	var stream_player:AudioStreamPlayer = AudioStreamPlayer.new()
 	add_sibling(stream_player)
 	stream_player.stream = sound
 	stream_player.play()
 	stream_player.connect("finished", stream_player.queue_free)
+
+
+func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:
+	return (a - b).length_squared() < 1e-8
