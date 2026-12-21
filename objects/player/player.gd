@@ -54,9 +54,6 @@ func _input(event: InputEvent) -> void:
 
 # Update game physics and logic.
 func _physics_process(delta: float) -> void:
-	# Calculate health.
-	health = clampi(health, 0, max_health)
-	
 	if health == 0:
 		print("player dead")
 		queue_free()
@@ -156,7 +153,8 @@ func take_damage(amount:int) -> void:
 	if _damage_cooldown > 0.0:
 		return
 	
-	health -= amount
+	health = clampi(health - amount, 0, max_health)
+	
 	emit_signal("player_damaged")
 	_play_sound(_hurt_sound)
 	
