@@ -10,7 +10,7 @@ func _ready() -> void:
 		_cam_origin = round(player.global_position)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	if not player: return
 	

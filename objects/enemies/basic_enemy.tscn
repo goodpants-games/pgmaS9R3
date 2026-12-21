@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cgiunfhvmmk3n"]
+
+[ext_resource type="Script" uid="uid://sigpjbyme37l" path="res://objects/enemies/basic_enemy.gd" id="1_d471o"]
+[ext_resource type="SpriteFrames" uid="uid://5ajedxq87vv4" path="res://assets/sprites/placeholder_enemy.ase" id="2_aaff7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c45k8"]
+radius = 5.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1375275256]
+collision_layer = 2
+script = ExtResource("1_d471o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=971086151]
+sprite_frames = ExtResource("2_aaff7")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1844121310]
+shape = SubResource("CircleShape2D_c45k8")
