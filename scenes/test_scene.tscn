@@ -48,7 +48,7 @@ process_physics_priority = 10
 script = ExtResource("2_nd71p")
 
 [node name="BackgroundColor" type="MeshInstance2D" parent="Camera" unique_id=1253882294]
-modulate = Color(0.028068338, 0.025862996, 0.05651577, 1)
+modulate = Color(0.005146461, 0.005146085, 0.010646809, 1)
 z_index = -4096
 z_as_relative = false
 mesh = SubResource("QuadMesh_epxsd")
