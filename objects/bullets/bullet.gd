@@ -7,12 +7,10 @@ var collision_radius: float:
 	set(v):
 		_col_shape.radius = v
 
-var _col_shape: CircleShape2D
-
 var damage: int = 1
+var life: float = 1.0
 
-var bullet_lifetime:float = 1.0
-var _time_left: float = 0.0
+var _col_shape: CircleShape2D
 
 func _init() -> void:
 	add_to_group("projectiles")
@@ -40,18 +38,14 @@ func _init() -> void:
 	add_child(a2d)
 	a2d.add_child(shape_node)
 	a2d.body_entered.connect(_on_body_entered)
-	
-	_time_left = bullet_lifetime
 
 
 func _physics_process(delta: float) -> void:	
-	# Destroy on collision.
-	if move_and_collide(velocity * delta):
+	life -= delta
+	if life <= 0.0:
 		queue_free()
 	
-	# Bullet lifetime.
-	_time_left = move_toward(_time_left, 0, delta)
-	if _time_left <= 0:
+	if move_and_collide(velocity * delta):
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
