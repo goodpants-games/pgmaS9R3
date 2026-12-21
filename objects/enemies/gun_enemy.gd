@@ -17,7 +17,6 @@ func _physics_process(delta: float) -> void:
 	
 	# Fire ring of bullets every once in a while.
 	if _shoot_cooldown <= 0.0:
-		print("enemy shoot")
 		_shoot_cooldown = SHOOT_COOLDOWN_LENGTH
 		
 		for i in range(0, 20):
