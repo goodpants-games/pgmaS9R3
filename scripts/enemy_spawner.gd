@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 		if not player: return
 		
 		# Spawn the new enemy at some distance away from the player.
-		var spawn_dist := randf_range(16 * 12, 16 * 20)
+		var spawn_dist := randf_range(16 * 20, 16 * 30)
 		var spawn_ang := randf() * TAU
 		
 		var spawn_offset := Vector2(
