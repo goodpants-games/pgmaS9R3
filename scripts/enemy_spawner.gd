@@ -2,7 +2,7 @@ extends Node2D
 
 const BasicEnemy := preload("res://objects/enemies/basic_enemy.tscn")
 
-const SPAWN_COOLDOWN_LENGTH: float = 0.5
+const SPAWN_COOLDOWN_LENGTH: float = 1
 
 var _spawn_cooldown := SPAWN_COOLDOWN_LENGTH
 

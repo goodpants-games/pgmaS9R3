@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://doah718778mme" path="res://objects/enemies/gun_enemy.tscn" id="5_qjeyg"]
 [ext_resource type="Script" uid="uid://dtfpgfancr00v" path="res://scripts/enemy_spawner.gd" id="6_3qnke"]
 [ext_resource type="PackedScene" uid="uid://snclkn72b0xv" path="res://scenes/player_ui.tscn" id="7_wtsjf"]
+[ext_resource type="PackedScene" uid="uid://ycbr3og8p3ep" path="res://objects/enemies/shotgun_enemy.tscn" id="8_rnaij"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ddre"]
 texture = ExtResource("1_j8ivh")
@@ -69,3 +70,18 @@ script = ExtResource("6_3qnke")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=6716455]
 
 [node name="PlayerGui" parent="CanvasLayer" unique_id=261623156 instance=ExtResource("7_wtsjf")]
+
+[node name="ShotgunEnemy" parent="." unique_id=590275693 instance=ExtResource("8_rnaij")]
+position = Vector2(-234, -41)
+
+[node name="ShotgunEnemy2" parent="." unique_id=1968707299 instance=ExtResource("8_rnaij")]
+position = Vector2(-412, -352)
+
+[node name="ShotgunEnemy3" parent="." unique_id=1236535661 instance=ExtResource("8_rnaij")]
+position = Vector2(376, -437)
+
+[node name="ShotgunEnemy4" parent="." unique_id=2131176559 instance=ExtResource("8_rnaij")]
+position = Vector2(-401, 435)
+
+[node name="ShotgunEnemy5" parent="." unique_id=61522375 instance=ExtResource("8_rnaij")]
+position = Vector2(403, 452)

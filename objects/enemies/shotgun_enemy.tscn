@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ycbr3og8p3ep"]
+
+[ext_resource type="Script" uid="uid://banidj04kdb1s" path="res://objects/enemies/shotgun_enemy.gd" id="1_4nnxn"]
+[ext_resource type="SpriteFrames" uid="uid://57dcwsvqa1d5" path="res://assets/sprites/enemy2.ase" id="2_sbw3m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_epxsd"]
+radius = 6.0
+
+[node name="ShotgunEnemy" type="CharacterBody2D" unique_id=590275693]
+collision_layer = 2
+script = ExtResource("1_4nnxn")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2061848645]
+sprite_frames = ExtResource("2_sbw3m")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=386997085]
+shape = SubResource("CircleShape2D_epxsd")

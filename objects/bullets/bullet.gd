@@ -1,3 +1,4 @@
+class_name Bullet
 extends CharacterBody2D
 
 var is_player_bullet := false
