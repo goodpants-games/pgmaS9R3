@@ -75,9 +75,7 @@ func _physics_process(delta: float) -> void:
 	# Calculate the aim direction from the currently used control device.
 	match _control_mode:
 		CONTROL_DEVICE_KBM:
-			var camera_pos := get_viewport().get_camera_2d().global_position
-			var mouse_pos := get_global_mouse_position()
-			var mvec := (mouse_pos - camera_pos) / 50.0
+			var mvec := get_local_mouse_position() / 50.0
 			if mvec.length_squared() > 1.0:
 				aim_dir = mvec.normalized()
 			else:
