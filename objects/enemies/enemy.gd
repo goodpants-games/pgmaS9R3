@@ -7,7 +7,7 @@ extends CharacterBody2D
 ## used for detecting collision with other bodies.
 
 ## Damage the player takes when in contact with the enemy.
-@export var contact_damage: int = 25
+@export var contact_damage: int = 1
 ## The current health.
 ## [br]
 ## [b]Note:[/b] Always use [method take_damage] to decrease health, because the

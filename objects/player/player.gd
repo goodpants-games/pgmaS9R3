@@ -11,8 +11,8 @@ const PlayerBullet := preload("res://objects/bullets/player_bullet.tscn")
 # Not to be confused with Fuzzle.
 const MuzzleFlash := preload("res://objects/particles/muzzle_flash.tscn")
 
-@export var max_health: int = 100
-@export var health: int = 100
+@export var max_health: int = 5
+@export var health: int = 5
 
 @export var bullet_speed: float = 600.0
 @export var fire_cooldown_length: float = 0.15
@@ -35,6 +35,8 @@ var _damage_cooldown: float = 0.0
 var _hurt_sound := preload("res://assets/sounds/hurt.wav")
 var _death_sound := preload("res://assets/sounds/death.wav")
 
+var _alive: bool = true
+
 # when the player gets damaged i want the camera to shake or something based on
 # how much damage the player recieved
 signal player_damaged(damage:int)
@@ -53,8 +55,14 @@ func _input(event: InputEvent) -> void:
 
 # Update game physics and logic.
 func _physics_process(delta: float) -> void:
+	# instead of deleting the player, just disable control of the player
+	if _alive == false:
+		return
+	
+	# on death
 	if health == 0:
-		print("player dead")
+		# Set state and play death sound
+		_alive = false
 		_play_sound(_death_sound)
 		
 		# Emit death particles
@@ -62,7 +70,9 @@ func _physics_process(delta: float) -> void:
 		death_particles.reparent(get_parent())
 		death_particles.emitting = true
 		
-		queue_free()
+		# Hide player and disable collision
+		visible = false
+		$Collision.disabled = true
 	
 	# Calculate damage cooldown.
 	_damage_cooldown = move_toward(_damage_cooldown, 0, delta)

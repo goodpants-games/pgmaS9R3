@@ -7,7 +7,7 @@ var _shoot_cooldown := SHOOT_COOLDOWN_LENGTH
 var _ang_offset := 0.0
 
 @export var bullets_per_shot: int = 10
-@export var bullet_damage: int = 20
+@export var bullet_damage: int = 1
 
 func _physics_process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player")
