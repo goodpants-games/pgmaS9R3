@@ -5,6 +5,9 @@
 [sub_resource type="QuadMesh" id="QuadMesh_c45k8"]
 size = Vector2(6, 6)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_hx1qy"]
+radius = 6.0
+
 [node name="Player" type="CharacterBody2D" unique_id=179018474 groups=["projectile"]]
 collision_layer = 4
 script = ExtResource("1_y6unx")
@@ -12,3 +15,6 @@ script = ExtResource("1_y6unx")
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1535076703]
 modulate = Color(0.99, 0.08249998, 0, 1)
 mesh = SubResource("QuadMesh_c45k8")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1814201175]
+shape = SubResource("CircleShape2D_hx1qy")

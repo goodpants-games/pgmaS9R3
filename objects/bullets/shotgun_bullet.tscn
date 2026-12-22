@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ciamnqaltr31v"]
+
+[ext_resource type="Script" uid="uid://ojt355j1yqrq" path="res://objects/bullets/bullet.gd" id="1_xrrq8"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_c45k8"]
+size = Vector2(7, 7)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y6unx"]
+radius = 4.0
+
+[node name="Bullet" type="CharacterBody2D" unique_id=179018474 groups=["projectile"]]
+collision_layer = 4
+script = ExtResource("1_xrrq8")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1535076703]
+modulate = Color(1, 0, 0, 1)
+mesh = SubResource("QuadMesh_c45k8")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1207081709]
+shape = SubResource("CircleShape2D_y6unx")

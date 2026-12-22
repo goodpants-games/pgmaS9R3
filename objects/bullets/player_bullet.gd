@@ -14,7 +14,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	collision_radius = 4.0
+	super._ready()
 	_mesh.modulate = Color.RED
 
 

@@ -1,7 +1,7 @@
 extends Enemy
 
 const SHOOT_COOLDOWN_LENGTH: float = 0.6
-const Bullet := preload("res://objects/bullets/basic_bullet.tscn")
+const BasicBullet := preload("res://objects/bullets/basic_bullet.tscn")
 
 var _shoot_cooldown := SHOOT_COOLDOWN_LENGTH
 var _ang_offset := 0.0
@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _shoot_bullet(vel: Vector2) -> void:
-	var bullet = Bullet.instantiate()
+	var bullet: Bullet = BasicBullet.instantiate()
 	bullet.look_at(vel)
 	add_sibling(bullet)
 	bullet.damage = bullet_damage
