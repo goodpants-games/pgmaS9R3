@@ -9,6 +9,34 @@ size = Vector2(14, 10)
 [sub_resource type="QuadMesh" id="QuadMesh_epxsd"]
 size = Vector2(3, 3)
 
+[sub_resource type="Curve" id="Curve_jnjyq"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, -15.730316), 0.0, 0.0, 0, 0, Vector2(0.5265958, -83.14606), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ow0dq"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 12.134888), 0.0, 0.0, 0, 0, Vector2(1, -4.044922), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_xkryw"]
+_data = [Vector2(0.75000006, 0.9550562), 0.0, 0.0, 0, 0, Vector2(1, 0.078651786), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wtsjf"]
+offsets = PackedFloat32Array(0, 0.90123457, 1)
+colors = PackedColorArray(0.73300546, 0.7330054, 0.7330054, 1, 0.73333335, 0.73333335, 0.73333335, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_gnkmh"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ssrue"]
+_limits = [0.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="Player" type="CharacterBody2D" unique_id=2120837494 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_g7ett")
@@ -21,3 +49,29 @@ shape = SubResource("RectangleShape2D_epxsd")
 
 [node name="AimIndicator" type="MeshInstance2D" parent="." unique_id=1663593440]
 mesh = SubResource("QuadMesh_epxsd")
+
+[node name="DeathParticles" type="CPUParticles2D" parent="." unique_id=962796191]
+emitting = false
+amount = 50
+lifetime = 4.12
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 35.19
+initial_velocity_max = 274.61
+linear_accel_min = 15.84
+linear_accel_max = 15.84
+linear_accel_curve = SubResource("Curve_jnjyq")
+angle_min = -35.6
+angle_max = 43.4
+angle_curve = SubResource("Curve_ow0dq")
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_xkryw")
+color_ramp = SubResource("Gradient_wtsjf")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_gnkmh")
+anim_speed_max = 128.0
+anim_speed_curve = SubResource("Curve_ssrue")

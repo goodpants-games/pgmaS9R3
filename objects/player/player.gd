@@ -33,6 +33,7 @@ var _control_mode: int = CONTROL_DEVICE_KBM
 
 var _damage_cooldown: float = 0.0
 var _hurt_sound := preload("res://assets/sounds/hurt.wav")
+var _death_sound := preload("res://assets/sounds/death.wav")
 
 # when the player gets damaged i want the camera to shake or something based on
 # how much damage the player recieved
@@ -53,6 +54,13 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if health == 0:
 		print("player dead")
+		_play_sound(_death_sound)
+		
+		# Emit death particles
+		var death_particles = $DeathParticles
+		death_particles.reparent(get_parent())
+		death_particles.emitting = true
+		
 		queue_free()
 	
 	# Calculate damage cooldown.
