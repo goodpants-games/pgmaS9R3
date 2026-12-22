@@ -10,13 +10,16 @@ func _ready() -> void:
 		_cam_origin = round(player.global_position)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	if not player: return
 	
-	_cam_origin += (player.global_position - _cam_origin) * 0.15
-	#_cam_origin = _player.global_position
+	# Delta-time converted to the number of 60 Hz ticks elapsed.
+	var elapsed := delta * 60.0
+	
+	var target_pos: Vector2 = player.global_position
+	_cam_origin = MathUtil.geo_converge(_cam_origin, target_pos, 0.15, elapsed)
 	
 	var desired_offset: Vector2 = player.aim_dir * 40.0
-	_aim_offset += (desired_offset - _aim_offset) * 0.1
+	_aim_offset = MathUtil.geo_converge(_aim_offset, desired_offset, 0.1, elapsed)
 	global_position = _cam_origin + round(_aim_offset)

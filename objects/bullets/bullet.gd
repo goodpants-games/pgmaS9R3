@@ -14,6 +14,7 @@ var life: float = 1.0
 
 var _col_shape: CircleShape2D
 
+
 func _init() -> void:
 	add_to_group("projectiles")
 	
@@ -50,8 +51,10 @@ func _physics_process(delta: float) -> void:
 	if move_and_collide(velocity * delta):
 		queue_free()
 
+
 func _on_body_entered(body: Node2D) -> void:
 	if is_queued_for_deletion(): return
+	if body == self: return
 	
 	if body.is_in_group("projectiles"):
 		# Destroy each other if it hit a player projectile.

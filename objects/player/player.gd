@@ -41,6 +41,7 @@ signal player_damaged(damage:int)
 
 @onready var _aim_indicator: MeshInstance2D = $"AimIndicator"
 
+
 # Update the currently used control device (kbm or joypad) from the source of
 # the latest input.
 func _input(event: InputEvent) -> void:
@@ -89,8 +90,10 @@ func _physics_process(delta: float) -> void:
 	# Apply kinematics.
 	if Input.is_action_pressed("boost"):
 		is_boosting = true
-		velocity += move_vec * player_speed * boost_accel_factor
-		velocity *= boost_damping
+		#velocity += move_vec * player_speed * boost_accel_factor
+		#velocity *= boost_damping
+		var accel := move_vec * player_speed * boost_accel_factor
+		velocity = MathUtil.add_damp(velocity, accel, boost_damping, delta * 60)
 	else:
 		is_boosting = false
 		velocity = move_vec * player_speed
@@ -142,9 +145,11 @@ func take_damage(amount:int) -> void:
 	
 	# Pause time temporarily.
 	var game_root := get_parent()
-	game_root.process_mode = Node.PROCESS_MODE_DISABLED
+	#game_root.process_mode = Node.PROCESS_MODE_DISABLED
+	Engine.time_scale = 0.1
 	var resume := func ():
-		game_root.process_mode = Node.PROCESS_MODE_INHERIT
+		#game_root.process_mode = Node.PROCESS_MODE_INHERIT
+		Engine.time_scale = 1.0
 	var timer := get_tree().create_timer(0.3, true, true, true)
 	timer.timeout.connect(resume, CONNECT_ONE_SHOT)
 
@@ -156,8 +161,8 @@ func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
 	var desired_pos := global_position + velocity * delta
 	
 	# Move until either the target is reached or velocity is zero.
-	while not (_v2_fuzzy_eq(global_position, desired_pos)
-			or _v2_fuzzy_eq(velocity, Vector2.ZERO)):
+	while not (MathUtil.vec_fuzzy_eq(global_position, desired_pos)
+			or MathUtil.vec_fuzzy_eq(velocity, Vector2.ZERO)):
 		var col_info := move_and_collide(desired_pos - global_position)
 		if not col_info: break
 		had_collision = true
@@ -184,7 +189,3 @@ func _play_sound(sound) -> void:
 	stream_player.stream = sound
 	stream_player.play()
 	stream_player.connect("finished", stream_player.queue_free)
-
-
-func _v2_fuzzy_eq(a: Vector2, b: Vector2) -> bool:
-	return (a - b).length_squared() < 1e-8

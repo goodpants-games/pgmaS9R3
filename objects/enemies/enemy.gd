@@ -49,9 +49,10 @@ func _ready() -> void:
 	_area_2d.body_exited.connect(_on_body_exited)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	velocity = move_velocity + _knockback_vel
-	_knockback_vel *= knockback_decay
+	_knockback_vel *= pow(knockback_decay, delta * 60.0)
+	#_knockback_vel *= knockback_decay
 	move_and_slide()
 	
 	for body in _area_2d.get_overlapping_bodies():
@@ -64,7 +65,7 @@ func _physics_process(_delta: float) -> void:
 ## the enemy dies. Returns the new amount of health.
 func take_damage(dmg: int, hit_dir: Vector2) -> int:
 	if hit_dir:
-		_knockback_vel = hit_dir.normalized() * knockback_force
+		_knockback_vel += hit_dir.normalized() * knockback_force
 	health -= dmg
 	if health <= 0:
 		_die()
@@ -85,7 +86,10 @@ func _die() -> void:
 ## Handler for when an actor or projectile begins to overlap with this one.
 ## The default operation is to call a method called
 ## [code]on_enemy_contact_begun[/code] on the contacted body, if it exists.
+## [br][br]
+## [b]Note:[/b] This may fire for its own body.
 func _on_body_entered(body: Node2D) -> void:
+	if body == self: return
 	if body.has_method("on_enemy_contact_begun"):
 		body.on_enemy_contact_begun(self)
 
@@ -93,6 +97,9 @@ func _on_body_entered(body: Node2D) -> void:
 ## Handler for when an actor or projectile stops overlapping with this one.
 ## The default operation is to call a method called
 ## [code]on_enemy_contact_ended[/code] on the contacted body, if it exists.
+## [br][br]
+## [b]Note:[/b] This may fire for its own body.
 func _on_body_exited(body: Node2D) -> void:
+	if body == self: return
 	if body.has_method("on_enemy_contact_ended"):
 		body.on_enemy_contact_ended(self)
