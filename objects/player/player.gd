@@ -35,7 +35,7 @@ var _damage_cooldown: float = 0.0
 var _hurt_sound := preload("res://assets/sounds/hurt.wav")
 var _death_sound := preload("res://assets/sounds/death.wav")
 
-var _alive: bool = true
+var alive: bool = true
 
 # when the player gets damaged i want the camera to shake or something based on
 # how much damage the player recieved
@@ -56,13 +56,13 @@ func _input(event: InputEvent) -> void:
 # Update game physics and logic.
 func _physics_process(delta: float) -> void:
 	# instead of deleting the player, just disable control of the player
-	if _alive == false:
+	if alive == false:
 		return
 	
 	# on death
 	if health == 0:
 		# Set state and play death sound
-		_alive = false
+		alive = false
 		_play_sound(_death_sound)
 		
 		# Emit death particles

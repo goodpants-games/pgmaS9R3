@@ -11,7 +11,7 @@ var _ang_offset := 0.0
 
 func _physics_process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player")
-	if not player: return
+	if not player.alive: return
 	
 	# Move slowly but surely to player.
 	var dir_to_player: Vector2 = player.global_position - global_position
