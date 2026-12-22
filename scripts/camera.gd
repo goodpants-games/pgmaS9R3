@@ -17,7 +17,7 @@ func _physics_process(delta: float) -> void:
 	# Delta-time converted to the number of 60 Hz ticks elapsed.
 	var elapsed := delta * 60.0
 	
-	var target_pos: Vector2 = player.global_position
+	var target_pos: Vector2 = round(player.global_position)
 	_cam_origin = MathUtil.geo_converge(_cam_origin, target_pos, 0.15, elapsed)
 	
 	var desired_offset: Vector2 = player.aim_dir * 40.0
