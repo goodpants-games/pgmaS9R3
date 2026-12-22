@@ -4,7 +4,7 @@ const COLORS: Array[Color] = [
 	Color.RED, Color.CYAN, Color.YELLOW, Color.GREEN
 ]
 
-var _color_idx := 0
+var _phase := 0.0
 @onready var _mesh = $"MeshInstance2D"
 
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_mesh.modulate = COLORS[int(_color_idx / 4.0) % len(COLORS)]
-	_color_idx += 1
+	_mesh.modulate = COLORS[floor(_phase * len(COLORS))]
+	_phase = fmod((_phase + delta * 15.0), 1.0)
 	
 	super._physics_process(delta)

@@ -151,14 +151,11 @@ func take_damage(amount:int) -> void:
 	player_damaged.emit()
 	_play_sound(_hurt_sound)
 	
-	# Pause time temporarily.
-	var game_root := get_parent()
-	#game_root.process_mode = Node.PROCESS_MODE_DISABLED
+	# Temporarily slow down time.
 	Engine.time_scale = 0.1
 	var resume := func ():
-		#game_root.process_mode = Node.PROCESS_MODE_INHERIT
 		Engine.time_scale = 1.0
-	var timer := get_tree().create_timer(0.3, true, true, true)
+	var timer := get_tree().create_timer(0.5, true, false, true)
 	timer.timeout.connect(resume, CONNECT_ONE_SHOT)
 
 
