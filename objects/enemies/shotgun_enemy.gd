@@ -1,12 +1,11 @@
 extends Enemy
 
 const SHOOT_COOLDOWN_LENGTH: float = 1.5
-const Bullet := preload("res://objects/bullets/basic_bullet.tscn")
+const ShotgunBullet := preload("res://objects/bullets/shotgun_bullet.tscn")
 
 var _shoot_cooldown := SHOOT_COOLDOWN_LENGTH
-var _ang_offset := 0.0
 
-@export var bullets_per_shot: int = 5
+@export var bullets_per_shot: int = 12
 @export var bullet_damage: int = 1
 
 func _physics_process(delta: float) -> void:
@@ -22,9 +21,10 @@ func _physics_process(delta: float) -> void:
 	if _shoot_cooldown <= 0.0:
 		_shoot_cooldown = SHOOT_COOLDOWN_LENGTH
 		
-		for i in range(-bullets_per_shot/2, bullets_per_shot/2 + 1):
-			var ang: float = i * (PI/3) / bullets_per_shot
-			_shoot_bullet(dir_to_player.rotated(ang) * 300)
+		for i in range(0, bullets_per_shot):
+			var ang := randfn(0.0, deg_to_rad(15.0))
+			var spd := randf_range(450.0, 600.0)
+			_shoot_bullet(dir_to_player.rotated(ang) * spd)
 	
 	_shoot_cooldown -= delta
 	
@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _shoot_bullet(vel: Vector2) -> void:
-	var bullet = Bullet.instantiate()
+	var bullet = ShotgunBullet.instantiate()
 	bullet.look_at(vel)
 	add_sibling(bullet)
 	bullet.life = 1.5
@@ -40,6 +40,7 @@ func _shoot_bullet(vel: Vector2) -> void:
 	bullet.collision_radius = 3.0
 	bullet.global_position = global_position
 	bullet.velocity = vel
+	bullet.damping = 0.90
 	
 	# i mean... it works? this was the easiest way i could find to do this
-	create_tween().tween_property(bullet, "velocity", Vector2.ZERO, bullet.life)
+	#create_tween().tween_property(bullet, "velocity", Vector2.ZERO, bullet.life)

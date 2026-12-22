@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if is_queued_for_deletion(): return
+	if is_queued_for_deletion() or body.is_queued_for_deletion(): return
 	if body == self: return
 	
 	if body.is_in_group("projectiles"):

@@ -6,7 +6,7 @@ const BasicBullet := preload("res://objects/bullets/basic_bullet.tscn")
 var _shoot_cooldown := SHOOT_COOLDOWN_LENGTH
 var _ang_offset := 0.0
 
-@export var bullets_per_shot: int = 10
+@export var bullets_per_shot: int = 7
 @export var bullet_damage: int = 1
 
 func _physics_process(delta: float) -> void:
