@@ -17,7 +17,7 @@ const MuzzleFlash := preload("res://objects/particles/muzzle_flash.tscn")
 @export var bullet_speed: float = 600.0
 @export var fire_cooldown_length: float = 0.15
 
-@export var damage_cooldown_length: float = 0.3
+@export var damage_cooldown_length: float = 0.8
 
 @export_group("Movement")
 @export var player_speed: float = 130.0
@@ -137,10 +137,16 @@ func take_damage(amount:int) -> void:
 	_damage_cooldown = damage_cooldown_length
 	health = clampi(health - amount, 0, max_health)
 	
-	emit_signal("player_damaged")
+	player_damaged.emit()
 	_play_sound(_hurt_sound)
 	
-	print("player health: " + str(health))
+	# Pause time temporarily.
+	var game_root := get_parent()
+	game_root.process_mode = Node.PROCESS_MODE_DISABLED
+	var resume := func ():
+		game_root.process_mode = Node.PROCESS_MODE_INHERIT
+	var timer := get_tree().create_timer(0.3, true, true, true)
+	timer.timeout.connect(resume, CONNECT_ONE_SHOT)
 
 
 ## Emulation of [method CharacterBody2D.move_and_slide] with configurable
@@ -170,8 +176,10 @@ func _move_and_slide_with_restitution(delta: float, rstn: float) -> bool:
 	
 	return had_collision
 
+
 func _play_sound(sound) -> void:
 	var stream_player:AudioStreamPlayer = AudioStreamPlayer.new()
+	stream_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_sibling(stream_player)
 	stream_player.stream = sound
 	stream_player.play()
