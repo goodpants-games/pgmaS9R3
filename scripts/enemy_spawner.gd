@@ -25,4 +25,3 @@ func _process(delta: float) -> void:
 		var enemy: Node2D = BasicEnemy.instantiate()
 		add_sibling(enemy)
 		enemy.global_position = player.global_position + spawn_offset
-		print("spawn enemy")
