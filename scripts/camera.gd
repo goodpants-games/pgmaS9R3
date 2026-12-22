@@ -20,6 +20,6 @@ func _physics_process(delta: float) -> void:
 	var target_pos: Vector2 = round(player.global_position)
 	_cam_origin = MathUtil.geo_converge(_cam_origin, target_pos, 0.15, elapsed)
 	
-	var desired_offset: Vector2 = player.aim_dir * 40.0
+	var desired_offset: Vector2 = player.aim_dir * 20.0
 	_aim_offset = MathUtil.geo_converge(_aim_offset, desired_offset, 0.1, elapsed)
 	global_position = _cam_origin + round(_aim_offset)
