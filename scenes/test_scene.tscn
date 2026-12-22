@@ -66,6 +66,7 @@ position = Vector2(8, -225)
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=1814653287]
 script = ExtResource("6_3qnke")
+enabled = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=6716455]
 

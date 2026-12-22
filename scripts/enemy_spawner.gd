@@ -4,10 +4,13 @@ const BasicEnemy := preload("res://objects/enemies/basic_enemy.tscn")
 
 const SPAWN_COOLDOWN_LENGTH: float = 1
 
+@export var enabled: bool = true
 var _spawn_cooldown := SPAWN_COOLDOWN_LENGTH
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not enabled: return
+	
 	_spawn_cooldown -= delta
 	if _spawn_cooldown <= 0.0:
 		_spawn_cooldown = SPAWN_COOLDOWN_LENGTH
