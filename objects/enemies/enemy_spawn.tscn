@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bfsqh4rjvemck"]
+
+[ext_resource type="Script" uid="uid://h1c5tlic7y6k" path="res://objects/enemies/enemy_spawn.gd" id="1_idmlw"]
+[ext_resource type="Texture2D" uid="uid://ej40eokrkpf5" path="res://icon.svg" id="1_p6smo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hx1qy"]
+radius = 32.0
+
+[node name="EnemySpawn" type="CharacterBody2D" unique_id=1564005440]
+script = ExtResource("1_idmlw")
+health = 10
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1214572562]
+shape = SubResource("CircleShape2D_hx1qy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=571803234]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_p6smo")
+
+[node name="FireTimer" type="Timer" parent="." unique_id=1994395559]
+process_callback = 0
+wait_time = 0.4
+
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]

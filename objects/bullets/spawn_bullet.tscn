@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ckxa2qioaoctq"]
+
+[ext_resource type="Script" uid="uid://cp17omuvmui2u" path="res://objects/bullets/spawn_bullet.gd" id="1_nkg7i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hx1qy"]
+radius = 7.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_q7rsy"]
+size = Vector2(16, 16)
+
+[node name="SpawnBullet" type="CharacterBody2D" unique_id=368020196]
+script = ExtResource("1_nkg7i")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1822504008]
+shape = SubResource("CircleShape2D_hx1qy")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=97286625]
+mesh = SubResource("QuadMesh_q7rsy")

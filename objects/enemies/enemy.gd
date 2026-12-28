@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	for body in _area_2d.get_overlapping_bodies():
-		if body.is_in_group("player"):
+		if body.is_in_group("player") and contact_damage != 0:
 			body.take_damage(contact_damage)
 
 
