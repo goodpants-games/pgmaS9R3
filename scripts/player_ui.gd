@@ -1,18 +1,17 @@
 extends Control
 
 @onready var health_point = $TemplateHealthPoint
+@onready var _wave_label: Label = self.find_child("WaveLabel")
+@onready var _gm: Node = get_tree().get_first_node_in_group("game_master")
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	var screen_scale = ProjectSettings.get_setting("display/window/stretch/scale")
-	var screen_width = ProjectSettings.get_setting("display/window/size/viewport_width")
-	var screen_height = ProjectSettings.get_setting("display/window/size/viewport_height")
-	set_deferred("size", Vector2(screen_width, screen_height))
-	# scale = Vector2(1, 1) / screen_scale
+	_update_wave_label(_gm.wave_number)
+	_gm.new_wave.connect(_update_wave_label)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 	
 	# Health points
@@ -41,3 +40,7 @@ func _process(delta: float) -> void:
 		for i in range(plr_max_health, total_health_points):
 			var due_for_execution = $HealthPoints.get_child(i)
 			due_for_execution.queue_free()
+
+
+func _update_wave_label(wave: int) -> void:
+	_wave_label.text = "Wave %s" % wave

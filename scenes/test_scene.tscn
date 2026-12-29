@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dbjyfca6h1sgu" path="res://scripts/camera.gd" id="2_nd71p"]
 [ext_resource type="PackedScene" uid="uid://cgiunfhvmmk3n" path="res://objects/enemies/basic_enemy.tscn" id="4_7ddre"]
 [ext_resource type="PackedScene" uid="uid://doah718778mme" path="res://objects/enemies/gun_enemy.tscn" id="5_qjeyg"]
-[ext_resource type="Script" uid="uid://dtfpgfancr00v" path="res://scripts/enemy_spawner.gd" id="6_3qnke"]
+[ext_resource type="Script" uid="uid://dtfpgfancr00v" path="res://scripts/game_master.gd" id="6_3qnke"]
 [ext_resource type="PackedScene" uid="uid://snclkn72b0xv" path="res://scenes/player_ui.tscn" id="7_wtsjf"]
 [ext_resource type="PackedScene" uid="uid://ycbr3og8p3ep" path="res://objects/enemies/shotgun_enemy.tscn" id="8_rnaij"]
 
@@ -64,7 +64,7 @@ position = Vector2(-54, -103)
 [node name="GunEnemy2" parent="." unique_id=1590185503 instance=ExtResource("5_qjeyg")]
 position = Vector2(8, -225)
 
-[node name="EnemySpawner" type="Node2D" parent="." unique_id=1814653287]
+[node name="GameMaster" type="Node2D" parent="." unique_id=1814653287 groups=["game_master"]]
 script = ExtResource("6_3qnke")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=6716455]

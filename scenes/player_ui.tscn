@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://snclkn72b0xv"]
 
 [ext_resource type="Script" uid="uid://df8imj1iu87pc" path="res://scripts/player_ui.gd" id="1_jkj6h"]
+[ext_resource type="FontFile" uid="uid://dkx4epx7ij83b" path="res://assets/fonts/monogram.ttf" id="2_sk4pr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gpkp2"]
+font = ExtResource("2_sk4pr")
 
 [node name="PlayerGui" type="Control" unique_id=261623156]
 layout_mode = 3
@@ -67,3 +71,24 @@ offset_top = -20.0
 offset_right = 136.0
 offset_bottom = -10.0
 grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=253847585]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 10
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="WaveLabel" type="Label" parent="MarginContainer" unique_id=376264377]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "WAVE 2"
+label_settings = SubResource("LabelSettings_gpkp2")

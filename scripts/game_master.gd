@@ -1,18 +1,26 @@
 extends Node2D
 
+signal new_wave
+
 const BasicEnemy := preload("res://objects/enemies/basic_enemy.tscn")
 const EnemySpawn := preload("res://objects/enemies/enemy_spawn.tscn")
 
 const SPAWN_COOLDOWN_LENGTH: float = 0.8
 
 @export var enabled: bool = true
+## The current wave number, starting from 1.
+var wave_number: int = 1
+
 
 
 func _ready():
 	if enabled:
 		while true:
 			print("new wave!")
+			new_wave.emit(wave_number)
 			await _wave_program()
+			
+			wave_number += 1
 
 
 func _wave_program() -> void:
