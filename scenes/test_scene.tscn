@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://dtfpgfancr00v" path="res://scripts/enemy_spawner.gd" id="6_3qnke"]
 [ext_resource type="PackedScene" uid="uid://snclkn72b0xv" path="res://scenes/player_ui.tscn" id="7_wtsjf"]
 [ext_resource type="PackedScene" uid="uid://ycbr3og8p3ep" path="res://objects/enemies/shotgun_enemy.tscn" id="8_rnaij"]
-[ext_resource type="PackedScene" uid="uid://bfsqh4rjvemck" path="res://objects/enemies/enemy_spawn.tscn" id="9_h3xc6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ddre"]
 texture = ExtResource("1_j8ivh")
@@ -86,9 +85,3 @@ position = Vector2(-401, 435)
 
 [node name="ShotgunEnemy5" parent="." unique_id=61522375 instance=ExtResource("8_rnaij")]
 position = Vector2(403, 452)
-
-[node name="EnemySpawn" parent="." unique_id=1564005440 groups=["enemy_spawn"] instance=ExtResource("9_h3xc6")]
-position = Vector2(255, 89)
-
-[node name="EnemySpawn2" parent="." unique_id=1349258632 groups=["enemy_spawn"] instance=ExtResource("9_h3xc6")]
-position = Vector2(-216, 164)

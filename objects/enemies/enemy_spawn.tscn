@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_hx1qy"]
 radius = 32.0
 
-[node name="EnemySpawn" type="CharacterBody2D" unique_id=1564005440]
+[node name="EnemySpawn" type="CharacterBody2D" unique_id=1564005440 groups=["enemy_spawn"]]
 script = ExtResource("1_idmlw")
 health = 10
 

@@ -1,25 +1,46 @@
 extends Node2D
 
 const BasicEnemy := preload("res://objects/enemies/basic_enemy.tscn")
+const EnemySpawn := preload("res://objects/enemies/enemy_spawn.tscn")
 
-const SPAWN_COOLDOWN_LENGTH: float = 0.5
+const SPAWN_COOLDOWN_LENGTH: float = 0.8
 
 @export var enabled: bool = true
-var _spawn_cooldown := SPAWN_COOLDOWN_LENGTH
 
 
-func _physics_process(delta: float) -> void:
-	if not enabled: return
+func _ready():
+	if enabled:
+		while true:
+			print("new wave!")
+			await _wave_program()
+
+
+func _wave_program() -> void:
+	var spawners: Array[Node2D] = []
 	
-	# Exit function if all enemy spawns were destroyed.
-	var enemy_spawn: Node2D = get_tree().get_first_node_in_group("enemy_spawn")
-	if enemy_spawn == null:
-		return
+	# Spawn two spawners.
+	for i in range(2):
+		var spawner: Node2D = EnemySpawn.instantiate()
+		spawner.position = Vector2(
+				randf_range(-28*16, 28*16),
+				randf_range(-28*16, 28*16))
+		add_child(spawner)
+		spawners.push_back(spawner)
 	
-	_spawn_cooldown -= delta
-	if _spawn_cooldown <= 0.0:
-		_spawn_cooldown = SPAWN_COOLDOWN_LENGTH
-		_spawn_enemy()
+	# Continuously spawn enemies if there is at least one enemy spawn that still
+	# exists.
+	var spawn_cooldown := SPAWN_COOLDOWN_LENGTH
+	while get_tree().get_first_node_in_group("enemy_spawn") != null:
+		await get_tree().physics_frame
+		spawn_cooldown -= get_physics_process_delta_time()
+		if spawn_cooldown <= 0.0:
+			spawn_cooldown += SPAWN_COOLDOWN_LENGTH
+			_spawn_enemy()
+	
+	print("wave ended")
+	
+	# End the wave program after a certain amonut of time passes.
+	await get_tree().create_timer(10.0, false, true).timeout
 
 
 func _spawn_enemy() -> void:
