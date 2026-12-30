@@ -6,6 +6,9 @@ extends CharacterBody2D
 ## named "Collision". This node will be cloned for a code-constructed Area2D
 ## used for detecting collision with other bodies.
 
+## Triggered when the enemy dies (before it is queue-free'd).
+signal died
+
 ## Damage the player takes when in contact with the enemy.
 @export var contact_damage: int = 1
 ## The current health.
@@ -77,9 +80,10 @@ func on_projectile_contact(proj: Node2D) -> void:
 	take_damage(1, proj.velocity)
 
 
-## Called when the enemy is dead. The default operation is to call
-## [method Node.queue_free].
+## Called when the enemy is dead. The default operation is to trigger the
+## [signal died] signal, and then call [method Node.queue_free].
 func _die() -> void:
+	died.emit()
 	queue_free()
 
 

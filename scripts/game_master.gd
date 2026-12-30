@@ -2,35 +2,62 @@ extends Node
 
 signal new_wave
 
-const BasicEnemy := preload("res://objects/enemies/basic_enemy.tscn")
-const GunEnemy := preload("res://objects/enemies/gun_enemy.tscn")
-const ShotgunEnemy := preload("res://objects/enemies/shotgun_enemy.tscn")
 const EnemySpawn := preload("res://objects/enemies/enemy_spawn.tscn")
-
 const SPAWN_COOLDOWN_LENGTH: float = 0.8
+
+# frequency: int
+# frequency_variance: int
+# 	These properties determine how frequently an enemy type should spawn;
+# 	that is, once an enemy of this type spawns, it should wait at least
+#	`frequency + randf_range(-1, 1) * 2*frequency_variance` spawns before
+#   spawning this one. (Its name is misleading then, in that it actually
+#   represents the *inverse* of frequency, but whatever.)
+# max_count: int
+#	The maximum number of this enemy type allowed on the field.
+#
+# Also, the index that these entries appear in this list control their spawning
+# priority. For example, if there are two spawners that want to spawn, the GM
+# will activate the spawner with the lower index, and the other spawner will
+# need to wait another turn before being activated.
+const ENEMY_SPAWN_DB: Array[Dictionary] = [
+	{
+		type = "shotgun_enemy",
+		frequency = 25,
+		frequency_variance = 4,
+		max_count = 3,
+	},
+	{
+		type = "gun_enemy",
+		frequency = 13,
+		frequency_variance = 3,
+		max_count = 4,
+	},
+	{
+		type = "basic_enemy",
+		frequency = 1,
+		frequency_variance = 0,
+		max_count = 9999,
+	},
+]
 
 @export var enabled: bool = true
 ## The current wave number, starting from 1.
 var wave_number: int = 1
 
-# The spawn pool holds the queue of enemy types to spawn. This list is sifted
-# through when spawning enemies using the [member _spawn_pool_idx] variable,
-# and reshuffles the list when it reaches the end. This is done so that a
-# predictable distribution of enemy types are guaranteed.
-var _spawn_pool: Array[PackedScene]
-var _spawn_pool_idx := 0
-
+var _spawners: Array[Dictionary] = []
 
 func _ready():
 	if enabled:
-		_spawn_pool = []
-		for i in range(30):
-			_spawn_pool.push_back(BasicEnemy)
-		for i in range(20):
-			_spawn_pool.push_back(GunEnemy)
-		for i in range(5):
-			_spawn_pool.push_back(ShotgunEnemy)
-		_spawn_pool.shuffle()
+		for spawn_data in ENEMY_SPAWN_DB:
+			var spawner := {
+				prefab = load("res://objects/enemies/" + spawn_data.type 
+					+ ".tscn"),
+				data = spawn_data,
+				spawn_wait_timer = 0,
+				count = 0,
+			}
+			_reset_spawner_wait_timer(spawner)
+			_spawners.push_back(spawner)
 		
 		while true:
 			print("new wave!")
@@ -57,15 +84,11 @@ func _wave_program() -> void:
 	var spawn_cooldown := SPAWN_COOLDOWN_LENGTH
 	while get_tree().get_first_node_in_group("enemy_spawn") != null:
 		await get_tree().physics_frame
+		
 		spawn_cooldown -= get_physics_process_delta_time()
 		if spawn_cooldown <= 0.0:
 			spawn_cooldown += SPAWN_COOLDOWN_LENGTH
-			_spawn_enemy(_spawn_pool[_spawn_pool_idx])
-			
-			_spawn_pool_idx += 1
-			if _spawn_pool_idx >= _spawn_pool.size():
-				_spawn_pool_idx = 0
-				_spawn_pool.shuffle()
+			_spawn_tick()
 	
 	print("wave ended")
 	
@@ -73,11 +96,42 @@ func _wave_program() -> void:
 	await get_tree().create_timer(10.0, false, true).timeout
 
 
-func _spawn_enemy(clazz: PackedScene) -> void:
+func _reset_spawner_wait_timer(spawner: Dictionary) -> void:
+	var data: Dictionary = spawner.data
+	spawner.spawn_wait_timer = (data.frequency
+			+ randi_range(0, data.frequency_variance * 2)
+			- data.frequency_variance)
+
+
+func _spawn_tick() -> void:
+	# Tick all spawner wait counters.
+	for spawner in _spawners:
+		if spawner.count < spawner.data.max_count:
+			spawner.spawn_wait_timer = spawner.spawn_wait_timer - 1
+	
+	# Activate the eager spawner with the lowest index.
+	for spawner in _spawners:
+		if spawner.spawn_wait_timer <= 0:
+			_reset_spawner_wait_timer(spawner)
+			
+			var enemy: Enemy = spawner.prefab.instantiate()
+			if not _place_enemy(enemy):
+				enemy.free()
+			else:
+				spawner.count += 1
+				
+				var on_death := func ():
+					spawner.count -= 1
+				enemy.died.connect(on_death, CONNECT_ONE_SHOT)
+			
+			break
+
+
+func _place_enemy(enemy: Enemy) -> bool:
 	const SPAWN_ATTEMPTS := 32
 	
 	var player := get_tree().get_first_node_in_group("player")
-	if not player: return
+	if not player: return false
 	
 	# Try a certain number of times to spawn the new enemy at some distance
 	# away from the player without placing it inside a wall.
@@ -89,14 +143,14 @@ func _spawn_enemy(clazz: PackedScene) -> void:
 				cos(spawn_ang) * spawn_dist,
 				sin(spawn_ang) * spawn_dist)
 		
-		var enemy: Node2D = clazz.instantiate()
 		var spawn_pos: Vector2 = player.global_position + spawn_offset
 		if _can_place_enemy(enemy, spawn_pos):
 			add_sibling(enemy)
 			enemy.global_position = spawn_pos 
-			return
+			return true
 	
 	push_error("could not spawn enemy after %s attempts!" % SPAWN_ATTEMPTS)
+	return false
 
 
 ## Attempt to place a [CharacterBody2D] at the specified position. Returns true
