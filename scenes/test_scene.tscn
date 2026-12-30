@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://dkgrngn8tj5cv" path="res://assets/tilesets/test_tileset.png" id="1_j8ivh"]
 [ext_resource type="PackedScene" uid="uid://ifb30o13axld" path="res://objects/player/player.tscn" id="2_j8ivh"]
 [ext_resource type="Script" uid="uid://dbjyfca6h1sgu" path="res://scripts/camera.gd" id="2_nd71p"]
-[ext_resource type="PackedScene" uid="uid://cgiunfhvmmk3n" path="res://objects/enemies/basic_enemy.tscn" id="4_7ddre"]
 [ext_resource type="PackedScene" uid="uid://doah718778mme" path="res://objects/enemies/gun_enemy.tscn" id="5_qjeyg"]
 [ext_resource type="Script" uid="uid://dtfpgfancr00v" path="res://scripts/game_master.gd" id="6_3qnke"]
 [ext_resource type="PackedScene" uid="uid://snclkn72b0xv" path="res://scenes/player_ui.tscn" id="7_wtsjf"]
@@ -58,9 +57,6 @@ mesh = SubResource("QuadMesh_epxsd")
 [node name="Player" parent="." unique_id=2120837494 instance=ExtResource("2_j8ivh")]
 position = Vector2(0, -1)
 
-[node name="Enemy" parent="." unique_id=1375275256 instance=ExtResource("4_7ddre")]
-position = Vector2(-54, -103)
-
 [node name="GunEnemy2" parent="." unique_id=1590185503 instance=ExtResource("5_qjeyg")]
 position = Vector2(8, -225)
 
@@ -73,15 +69,4 @@ script = ExtResource("6_3qnke")
 
 [node name="ShotgunEnemy" parent="." unique_id=590275693 instance=ExtResource("8_rnaij")]
 position = Vector2(-234, -41)
-
-[node name="ShotgunEnemy2" parent="." unique_id=1968707299 instance=ExtResource("8_rnaij")]
-position = Vector2(-412, -352)
-
-[node name="ShotgunEnemy3" parent="." unique_id=1236535661 instance=ExtResource("8_rnaij")]
-position = Vector2(376, -437)
-
-[node name="ShotgunEnemy4" parent="." unique_id=2131176559 instance=ExtResource("8_rnaij")]
-position = Vector2(-401, 435)
-
-[node name="ShotgunEnemy5" parent="." unique_id=61522375 instance=ExtResource("8_rnaij")]
-position = Vector2(403, 452)
+health = 7

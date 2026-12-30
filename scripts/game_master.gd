@@ -3,6 +3,8 @@ extends Node
 signal new_wave
 
 const BasicEnemy := preload("res://objects/enemies/basic_enemy.tscn")
+const GunEnemy := preload("res://objects/enemies/gun_enemy.tscn")
+const ShotgunEnemy := preload("res://objects/enemies/shotgun_enemy.tscn")
 const EnemySpawn := preload("res://objects/enemies/enemy_spawn.tscn")
 
 const SPAWN_COOLDOWN_LENGTH: float = 0.8
@@ -11,10 +13,25 @@ const SPAWN_COOLDOWN_LENGTH: float = 0.8
 ## The current wave number, starting from 1.
 var wave_number: int = 1
 
+# The spawn pool holds the queue of enemy types to spawn. This list is sifted
+# through when spawning enemies using the [member _spawn_pool_idx] variable,
+# and reshuffles the list when it reaches the end. This is done so that a
+# predictable distribution of enemy types are guaranteed.
+var _spawn_pool: Array[PackedScene]
+var _spawn_pool_idx := 0
 
 
 func _ready():
 	if enabled:
+		_spawn_pool = []
+		for i in range(30):
+			_spawn_pool.push_back(BasicEnemy)
+		for i in range(20):
+			_spawn_pool.push_back(GunEnemy)
+		for i in range(5):
+			_spawn_pool.push_back(ShotgunEnemy)
+		_spawn_pool.shuffle()
+		
 		while true:
 			print("new wave!")
 			new_wave.emit(wave_number)
@@ -43,7 +60,12 @@ func _wave_program() -> void:
 		spawn_cooldown -= get_physics_process_delta_time()
 		if spawn_cooldown <= 0.0:
 			spawn_cooldown += SPAWN_COOLDOWN_LENGTH
-			_spawn_enemy()
+			_spawn_enemy(_spawn_pool[_spawn_pool_idx])
+			
+			_spawn_pool_idx += 1
+			if _spawn_pool_idx >= _spawn_pool.size():
+				_spawn_pool_idx = 0
+				_spawn_pool.shuffle()
 	
 	print("wave ended")
 	
@@ -51,7 +73,7 @@ func _wave_program() -> void:
 	await get_tree().create_timer(10.0, false, true).timeout
 
 
-func _spawn_enemy() -> void:
+func _spawn_enemy(clazz: PackedScene) -> void:
 	const SPAWN_ATTEMPTS := 32
 	
 	var player := get_tree().get_first_node_in_group("player")
@@ -67,7 +89,7 @@ func _spawn_enemy() -> void:
 				cos(spawn_ang) * spawn_dist,
 				sin(spawn_ang) * spawn_dist)
 		
-		var enemy: Node2D = BasicEnemy.instantiate()
+		var enemy: Node2D = clazz.instantiate()
 		var spawn_pos: Vector2 = player.global_position + spawn_offset
 		if _can_place_enemy(enemy, spawn_pos):
 			add_sibling(enemy)
