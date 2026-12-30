@@ -64,7 +64,7 @@ position = Vector2(-54, -103)
 [node name="GunEnemy2" parent="." unique_id=1590185503 instance=ExtResource("5_qjeyg")]
 position = Vector2(8, -225)
 
-[node name="GameMaster" type="Node2D" parent="." unique_id=1814653287 groups=["game_master"]]
+[node name="GameMaster" type="Node" parent="." unique_id=1770020710 groups=["game_master"]]
 script = ExtResource("6_3qnke")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=6716455]

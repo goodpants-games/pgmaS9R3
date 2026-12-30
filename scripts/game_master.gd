@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 signal new_wave
 
@@ -84,7 +84,7 @@ func _can_place_enemy(enemy: CharacterBody2D, spawn_pos: Vector2) -> bool:
 	body_transform.origin = spawn_pos
 	
 	var body_rid := enemy.get_rid()
-	var space_state := get_world_2d().direct_space_state
+	var space_state := get_viewport().find_world_2d().direct_space_state
 	
 	# Check for an overlap for each shape.
 	for shape_idx in range(PhysicsServer2D.body_get_shape_count(body_rid)):
