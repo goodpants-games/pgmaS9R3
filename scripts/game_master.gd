@@ -4,7 +4,16 @@ signal new_wave
 
 const EnemySpawn := preload("res://objects/enemies/enemy_spawn.tscn")
 const SPAWN_COOLDOWN_LENGTH: float = 0.8
+## The rectangular width of the playfield, minus an appropriate margin,
+## multiplied by 2.
+const PLAYFIELD_EXTENTS_X: int = 28 * 16
+## The rectangular height of the playfield, minus an appropriate margin,
+## multiplied by 2.
+const PLAYFIELD_EXTENTS_Y: int = 28 * 16
 
+# type: string
+# 	This stores the name of the .tscn file (excluding the file extension) used
+# 	for instantiating the enemy.
 # frequency: int
 # frequency_variance: int
 # 	These properties determine how frequently an enemy type should spawn;
@@ -14,12 +23,23 @@ const SPAWN_COOLDOWN_LENGTH: float = 0.8
 #   represents the *inverse* of frequency, but whatever.)
 # max_count: int
 #	The maximum number of this enemy type allowed on the field.
+# ?can_spawn_anywhere: bool
+# 	If false or omitted, the enemy will be limited to spawning a certain
+# 	distance away from the player (though still outside of the screen). If true,
+# 	the enemy can spawn anywhere on the playfield.
 #
 # Also, the index that these entries appear in this list control their spawning
 # priority. For example, if there are two spawners that want to spawn, the GM
 # will activate the spawner with the lower index, and the other spawner will
 # need to wait another turn before being activated.
 const ENEMY_SPAWN_DB: Array[Dictionary] = [
+	{
+		type = "sniper_enemy",
+		frequency = 1,#30,
+		frequency_variance = 0,#10,
+		max_count = 2,
+		can_spawn_anywhere = true,
+	},
 	{
 		type = "shotgun_enemy",
 		frequency = 25,
@@ -74,8 +94,8 @@ func _wave_program() -> void:
 	for i in range(2):
 		var spawner: Node2D = EnemySpawn.instantiate()
 		spawner.position = Vector2(
-				randf_range(-28*16, 28*16),
-				randf_range(-28*16, 28*16))
+				randf_range(-PLAYFIELD_EXTENTS_X, PLAYFIELD_EXTENTS_X),
+				randf_range(-PLAYFIELD_EXTENTS_Y, PLAYFIELD_EXTENTS_Y))
 		add_child(spawner)
 		spawners.push_back(spawner)
 	
@@ -114,8 +134,10 @@ func _spawn_tick() -> void:
 		if spawner.spawn_wait_timer <= 0:
 			_reset_spawner_wait_timer(spawner)
 			
+			var can_spawn_anywhere: bool = \
+					spawner.data.get("can_spawn_anywhere", false)
 			var enemy: Enemy = spawner.prefab.instantiate()
-			if not _place_enemy(enemy):
+			if not _place_enemy(enemy, not can_spawn_anywhere):
 				enemy.free()
 			else:
 				spawner.count += 1
@@ -127,23 +149,39 @@ func _spawn_tick() -> void:
 			break
 
 
-func _place_enemy(enemy: Enemy) -> bool:
+func _place_enemy(enemy: Enemy, spawn_near_player: bool) -> bool:
 	const SPAWN_ATTEMPTS := 32
 	
 	var player := get_tree().get_first_node_in_group("player")
 	if not player: return false
 	
-	# Try a certain number of times to spawn the new enemy at some distance
-	# away from the player without placing it inside a wall.
+	# Try a certain number of times to spawn the new enemy at some position
+	# without placing it inside a wall.
 	for i in range(SPAWN_ATTEMPTS):
-		var spawn_dist := randf_range(16 * 20, 16 * 30)
-		var spawn_ang := randf() * TAU
+		var spawn_pos: Vector2
 		
-		var spawn_offset := Vector2(
-				cos(spawn_ang) * spawn_dist,
-				sin(spawn_ang) * spawn_dist)
+		if spawn_near_player:
+			# Try to spawn the enemy somewhat near the edge of the screne.
+			var spawn_dist := randf_range(16 * 20, 16 * 30)
+			var spawn_ang := randf() * TAU
+			
+			var spawn_offset := Vector2(
+					cos(spawn_ang) * spawn_dist,
+					sin(spawn_ang) * spawn_dist)
+			
+			spawn_pos = player.global_position + spawn_offset
 		
-		var spawn_pos: Vector2 = player.global_position + spawn_offset
+		else:
+			print("off-screen spawn")
+			# Spawn the enemy anywhere off-screen, as long as it's not
+			# on-screen.
+			while true:
+				spawn_pos = Vector2(
+					randf_range(-PLAYFIELD_EXTENTS_X, PLAYFIELD_EXTENTS_X),
+					randf_range(-PLAYFIELD_EXTENTS_Y, PLAYFIELD_EXTENTS_Y))
+				if spawn_pos.distance_to(player.global_position) > 16*30:
+					break
+		
 		if _can_place_enemy(enemy, spawn_pos):
 			add_sibling(enemy)
 			enemy.global_position = spawn_pos 
@@ -179,3 +217,35 @@ func _can_place_enemy(enemy: CharacterBody2D, spawn_pos: Vector2) -> bool:
 			return false
 	
 	return true
+
+# Side tangent food for thought: how would you fetch a random position within
+# some arbitrary shape? The shape of the spawn area for an enemy is a square
+# (representing the playfield) with a circle (centered on the player) cut out of
+# it.
+#
+# Well, you need a way to represent any coordinate within the shape with some
+# tuple of values, with the range of each component in the tuple being
+# contiguous. Let's say the coordinate tuple within any shape is (X, Y),
+# where X ∈ [0, 1] and Y ∈ [0, 1].
+#
+# We will first evaluate how to map a Y coordinate in shape-space to world
+# space, which will be represented as the function y'(n), where n is a Y
+# coordinate in shape space. Let us consider an axis-aligned rectangle of a size
+# small enough to contain the shape within it; let y0 be the top of this
+# rectangle and y1 be the bottom. y'(n) will be defined as thus:
+#
+# 	y'(n) = y0 + y(y1 - y0).
+#
+# Now we will evaluate how to map a shape-space coordinate c to world space. We
+# first analyze the areas of intersection between the shape and a horizontal
+# line at y'(c.y). This should be a series of one or more horizontal lines. Let
+# LINES(y) be the sequence of lines as described, ordered leftmost to rightmost.
+# LX0(l) evaluates the X position of the leftmost point on line l.
+#
+#              { LX0(LINES(y)[i]) + x				if x < |LINES(y)[i]|
+# 	m(x,y,i) = { m(x - LX0(LINES(y)[i+1]),y,i+1)	if x >= |LINES(y)[i]|
+#
+# 	w(c) = ( m(c.x * sum(i=1, |LINES(c.y)|, |LINES(c.y)[i]|), c.y, 1), y'(c.y) )
+#
+# w(c) is the function which evaluates the world space coordinate pair of a
+# shape-space coordinate pair.

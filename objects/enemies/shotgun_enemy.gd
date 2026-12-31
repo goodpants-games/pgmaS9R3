@@ -18,10 +18,9 @@ func _physics_process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if not player.alive: return
 	
-	# Move slowly but surely to player.
+	# Move towards player.
 	var player_dvec: Vector2 = player.global_position - global_position
 	var dir_to_player := player_dvec
-	
 	if player_dvec:
 		dir_to_player = player_dvec.normalized()
 		var dist_to_player := player_dvec.length()

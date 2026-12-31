@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bhyhjtfae4dob"]
+
+[ext_resource type="Script" uid="uid://bl52rhya0b5k1" path="res://objects/enemies/sniper_enemy.gd" id="1_1owg6"]
+[ext_resource type="SpriteFrames" uid="uid://57dcwsvqa1d5" path="res://assets/sprites/enemy2.ase" id="2_4c0vh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hx1qy"]
+radius = 5.0
+
+[node name="SniperEnemy" type="CharacterBody2D" unique_id=1116920392]
+script = ExtResource("1_1owg6")
+health = 3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1245196016]
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("2_4c0vh")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1641642367]
+shape = SubResource("CircleShape2D_hx1qy")
