@@ -46,6 +46,7 @@ tile_set = SubResource("TileSet_epxsd")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=2004166975]
 process_physics_priority = 10
+zoom = Vector2(0.2, 0.2)
 script = ExtResource("2_nd71p")
 
 [node name="BackgroundColor" type="MeshInstance2D" parent="Camera" unique_id=1253882294]
@@ -62,7 +63,6 @@ position = Vector2(8, -225)
 
 [node name="GameMaster" type="Node" parent="." unique_id=1770020710 groups=["game_master"]]
 script = ExtResource("6_3qnke")
-enabled = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=6716455]
 

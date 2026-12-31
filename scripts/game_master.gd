@@ -89,13 +89,33 @@ func _ready():
 
 func _wave_program() -> void:
 	var spawners: Array[Node2D] = []
+	var player: Node2D = get_tree().get_first_node_in_group("player")
 	
 	# Spawn two spawners.
 	for i in range(2):
 		var spawner: Node2D = EnemySpawn.instantiate()
-		spawner.position = Vector2(
-				randf_range(-PLAYFIELD_EXTENTS_X, PLAYFIELD_EXTENTS_X),
-				randf_range(-PLAYFIELD_EXTENTS_Y, PLAYFIELD_EXTENTS_Y))
+		
+		# Determine new (random) position for this spawner.
+		while true:
+			var pos := Vector2(
+					randf_range(-PLAYFIELD_EXTENTS_X, PLAYFIELD_EXTENTS_X),
+					randf_range(-PLAYFIELD_EXTENTS_Y, PLAYFIELD_EXTENTS_Y))
+			
+			# Make sure spawner doesn't spawn too close to the player or another
+			# spawner.
+			if player and player.global_position.distance_to(pos) < 16 * 20:
+				continue
+			
+			var i_hate_languages_that_dont_have_goto := false
+			for other in spawners:
+				if (other.global_position.distance_to(pos) < 16 * 40):
+					i_hate_languages_that_dont_have_goto = true
+					break
+			if i_hate_languages_that_dont_have_goto: continue
+			
+			spawner.global_position = pos
+			break
+		
 		add_child(spawner)
 		spawners.push_back(spawner)
 	
