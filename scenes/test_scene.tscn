@@ -62,6 +62,7 @@ position = Vector2(8, -225)
 
 [node name="GameMaster" type="Node" parent="." unique_id=1770020710 groups=["game_master"]]
 script = ExtResource("6_3qnke")
+enabled = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=6716455]
 

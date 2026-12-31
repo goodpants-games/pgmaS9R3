@@ -35,8 +35,8 @@ const PLAYFIELD_EXTENTS_Y: int = 28 * 16
 const ENEMY_SPAWN_DB: Array[Dictionary] = [
 	{
 		type = "sniper_enemy",
-		frequency = 1,#30,
-		frequency_variance = 0,#10,
+		frequency = 30,
+		frequency_variance = 10,
 		max_count = 2,
 		can_spawn_anywhere = true,
 	},
@@ -103,9 +103,7 @@ func _wave_program() -> void:
 	# exists.
 	var spawn_cooldown := SPAWN_COOLDOWN_LENGTH
 	while get_tree().get_first_node_in_group("enemy_spawn") != null:
-		await get_tree().physics_frame
-		
-		spawn_cooldown -= get_physics_process_delta_time()
+		spawn_cooldown -= await CoroUtil.wait(self, 0, true)
 		if spawn_cooldown <= 0.0:
 			spawn_cooldown += SPAWN_COOLDOWN_LENGTH
 			_spawn_tick()
@@ -162,7 +160,7 @@ func _place_enemy(enemy: Enemy, spawn_near_player: bool) -> bool:
 		
 		if spawn_near_player:
 			# Try to spawn the enemy somewhat near the edge of the screne.
-			var spawn_dist := randf_range(16 * 20, 16 * 30)
+			var spawn_dist := randf_range(16 * 15, 16 * 25)
 			var spawn_ang := randf() * TAU
 			
 			var spawn_offset := Vector2(
@@ -179,7 +177,7 @@ func _place_enemy(enemy: Enemy, spawn_near_player: bool) -> bool:
 				spawn_pos = Vector2(
 					randf_range(-PLAYFIELD_EXTENTS_X, PLAYFIELD_EXTENTS_X),
 					randf_range(-PLAYFIELD_EXTENTS_Y, PLAYFIELD_EXTENTS_Y))
-				if spawn_pos.distance_to(player.global_position) > 16*30:
+				if spawn_pos.distance_to(player.global_position) > 16*20:
 					break
 		
 		if _can_place_enemy(enemy, spawn_pos):
