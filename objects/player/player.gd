@@ -11,8 +11,6 @@ enum {
 	CONTROL_DEVICE_JOY
 }
 
-const PrimaryWeapon := preload("res://objects/player_weapons/primary.gd")
-
 @export var max_health: int = 5
 @export var health: int = 5
 
@@ -33,6 +31,7 @@ var _control_mode: int = CONTROL_DEVICE_KBM
 
 var _damage_cooldown: float = 0.0
 var _weapon: PlayerWeapon
+var _alt_weapon: PlayerWeapon
 
 var _hurt_sound := preload("res://assets/sounds/hurt.wav")
 var _death_sound := preload("res://assets/sounds/death.wav")
@@ -41,8 +40,11 @@ var _death_sound := preload("res://assets/sounds/death.wav")
 
 
 func _ready() -> void:
-	_weapon = PrimaryWeapon.new()
+	_weapon = preload("res://objects/player_weapons/primary.gd").new()
 	add_child(_weapon)
+	
+	_alt_weapon = preload("res://objects/player_weapons/burst.gd").new()
+	add_child(_alt_weapon)
 
 
 # Update the currently used control device (kbm or joypad) from the source of
@@ -110,8 +112,11 @@ func _physics_process(delta: float) -> void:
 	_move_and_slide_with_restitution(delta, boost_collision_restitution)
 	
 	# Pew pew pew
-	if _weapon.can_fire() and Input.is_action_pressed("fire"):
+	if _is_fire_trigger_active(_weapon, "fire"):
 		_weapon.fire(aim_dir)
+	
+	if _alt_weapon and _is_fire_trigger_active(_alt_weapon, "fire2"):
+		_alt_weapon.fire(aim_dir)
 	
 	# Update aim direction display.
 	if aim_dir:
@@ -141,6 +146,17 @@ func take_damage(amount:int) -> void:
 		Engine.time_scale = 1.0
 	var timer := get_tree().create_timer(0.5, true, false, true)
 	timer.timeout.connect(resume, CONNECT_ONE_SHOT)
+
+
+func _is_fire_trigger_active(weapon: PlayerWeapon, action_name: String) -> bool:
+	if weapon.can_fire():
+		match weapon.get_fire_mode():
+			PlayerWeapon.FIRE_MODE_AUTOMATIC:
+				return Input.is_action_pressed(action_name)
+			PlayerWeapon.FIRE_MODE_MANUAL:
+				return Input.is_action_just_pressed(action_name)
+	
+	return false
 
 
 ## Emulation of [method CharacterBody2D.move_and_slide] with configurable

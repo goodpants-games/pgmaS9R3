@@ -56,6 +56,13 @@ mesh = SubResource("QuadMesh_epxsd")
 
 [node name="Player" parent="." unique_id=2120837494 instance=ExtResource("2_j8ivh")]
 position = Vector2(0, -1)
+max_health = null
+health = null
+damage_cooldown_length = null
+player_speed = null
+boost_damping = null
+boost_accel_factor = null
+boost_collision_restitution = null
 
 [node name="GunEnemy2" parent="." unique_id=1590185503 instance=ExtResource("5_qjeyg")]
 position = Vector2(8, -225)

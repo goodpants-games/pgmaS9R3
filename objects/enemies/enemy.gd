@@ -64,11 +64,11 @@ func _physics_process(delta: float) -> void:
 
 
 ## Decrease [member health] by the [param dmg], applying knockback in the
-## direction of [param hit_dir] (if its length is non-zero). If health hits 0,
-## the enemy dies. Returns the new amount of health.
+## direction and magnitude of [param hit_dir] (if its length is non-zero). If
+## health hits 0, the enemy dies. Returns the new amount of health.
 func take_damage(dmg: int, hit_dir: Vector2) -> int:
 	if hit_dir:
-		_knockback_vel += hit_dir.normalized() * knockback_force
+		_knockback_vel += hit_dir * knockback_force
 	health -= dmg
 	if health <= 0:
 		_die()
@@ -77,7 +77,7 @@ func take_damage(dmg: int, hit_dir: Vector2) -> int:
 
 func on_projectile_contact(proj: Node2D) -> void:
 	proj.queue_free()
-	take_damage(1, proj.velocity)
+	take_damage(1, proj.velocity.normalized())
 
 
 ## Called when the enemy is dead. The default operation is to trigger the

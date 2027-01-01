@@ -24,7 +24,7 @@ func can_fire() -> bool:
 
 func fire(aim_dir: Vector2) -> void:
 	var holder: Node2D = get_parent()
-	if _fire_cooldown <= 0.0 and Input.is_action_pressed("fire"):
+	if _fire_cooldown <= 0.0:
 		var fire_dir := aim_dir.normalized()
 		
 		# Create the muzzle flash.
