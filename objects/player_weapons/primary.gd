@@ -29,15 +29,16 @@ func fire(aim_dir: Vector2) -> void:
 		
 		# Create the muzzle flash.
 		var flash: Node2D = MuzzleFlash.instantiate()
-		add_sibling(flash)
 		flash.position = fire_dir * 10.0
 		flash.rotation = randf() * TAU
+		add_sibling(flash)
 		
 		# Spawn the bullet.
 		var bullet = PlayerBullet.instantiate()
-		holder.add_sibling(bullet)
 		bullet.look_at(aim_dir)
-		bullet.global_position = holder.global_position
+		bullet.position = holder.position
 		bullet.velocity = aim_dir.normalized() * bullet_speed
 		bullet.life = 0.25
+		holder.add_sibling(bullet)
+		
 		_fire_cooldown = fire_cooldown_length

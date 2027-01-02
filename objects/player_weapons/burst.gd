@@ -15,9 +15,8 @@ func fire(aim_dir: Vector2) -> void:
 	
 	var hit_area := BurstArea.new()
 	hit_area.direction = aim_dir
+	hit_area.position = owner.position + aim_dir * hit_area.INITIAL_RADIUS
 	owner.add_sibling(hit_area)
-	hit_area.global_position = (owner.global_position 
-			+ aim_dir * hit_area.INITIAL_RADIUS)
 
 
 class BurstArea extends Area2D:

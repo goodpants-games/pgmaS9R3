@@ -92,10 +92,10 @@ func _fire_laser(dir: Vector2) -> void:
 	
 	# Create mesh node for visual representation of the fired laser.
 	var laser := Laser.new()
-	add_sibling(laser)
-	laser.global_position = global_position
+	laser.position = position
 	laser.rotation = dir.angle()
 	laser.velocity = dir * 3000.0
+	add_sibling(laser)
 
 
 class Laser extends Node2D:

@@ -25,10 +25,10 @@ func fire(aim_dir: Vector2) -> void:
 		aim_dir = aim_dir.normalized()
 		
 		var flame := Flame.new()
-		owner.add_sibling(flame)
-		flame.global_position = owner.global_position
+		flame.position = owner.position
 		flame.spew_towards(aim_dir.rotated(randf_range(-1.0, 1.0)
 				* deg_to_rad(15)))
+		owner.add_sibling(flame)
 
 
 class Flame extends Area2D:

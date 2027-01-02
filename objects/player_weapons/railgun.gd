@@ -37,8 +37,9 @@ func fire(aim_dir: Vector2) -> void:
 			enemy.take_damage(DAMAGE, aim_dir * KNOCKBACK_FORCE)
 	
 	var trail := RailgunTrail.new()
+	trail.position = owner.position
+	trail.setup_trail(aim_dir)
 	owner.add_sibling(trail)
-	trail.setup_trail(owner.global_position, aim_dir)
 
 
 class RailgunTrail extends Node2D:
@@ -54,15 +55,13 @@ class RailgunTrail extends Node2D:
 		add_child(_line)
 	
 	
-	func setup_trail(pos: Vector2, dir: Vector2) -> void:
+	func setup_trail(dir: Vector2) -> void:
 		_line.modulate = Color.CYAN
 		_line.width = LINE_WIDTH
 		
 		_line.clear_points()
 		_line.add_point(Vector2.ZERO)
 		_line.add_point(dir * RAILGUN_RANGE)
-		
-		global_position = pos
 	
 	
 	func _physics_process(dt: float) -> void:

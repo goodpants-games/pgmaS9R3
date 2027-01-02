@@ -68,8 +68,7 @@ func _physics_process(delta: float) -> void:
 func _shoot_bullet(vel: Vector2) -> void:
 	var bullet: Bullet = BasicBullet.instantiate()
 	bullet.look_at(vel)
-	add_sibling(bullet)
 	bullet.damage = bullet_damage
-	bullet.collision_radius = 3.0
-	bullet.global_position = global_position
+	bullet.position = position
 	bullet.velocity = vel
+	add_sibling(bullet)

@@ -63,10 +63,9 @@ func take_damage(dmg: float, hit_dir: Vector2) -> int:
 func _shoot_bullet(vel: Vector2) -> void:
 	var bullet = ShotgunBullet.instantiate()
 	bullet.look_at(vel)
-	add_sibling(bullet)
 	bullet.life = 1.5
 	bullet.damage = bullet_damage
-	bullet.collision_radius = 3.0
-	bullet.global_position = global_position
+	bullet.position = position
 	bullet.velocity = vel
 	bullet.damping = 0.90
+	add_sibling(bullet)

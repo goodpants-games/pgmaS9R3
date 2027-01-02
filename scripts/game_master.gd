@@ -113,7 +113,7 @@ func _wave_program() -> void:
 					break
 			if i_hate_languages_that_dont_have_goto: continue
 			
-			spawner.global_position = pos
+			spawner.position = get_parent().to_local(pos)
 			break
 		
 		add_child(spawner)
@@ -201,8 +201,8 @@ func _place_enemy(enemy: Enemy, spawn_near_player: bool) -> bool:
 					break
 		
 		if _can_place_enemy(enemy, spawn_pos):
+			enemy.position = get_parent().to_local(spawn_pos)
 			add_sibling(enemy)
-			enemy.global_position = spawn_pos 
 			return true
 	
 	push_error("could not spawn enemy after %s attempts!" % SPAWN_ATTEMPTS)

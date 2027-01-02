@@ -27,10 +27,10 @@ func _on_fire_timer_timeout() -> void:
 
 func _spawn_bullet(ang: float) -> void:
 	var bullet: Bullet = SpawnBullet.instantiate()
-	add_sibling(bullet)
-	bullet.global_position = global_position
+	bullet.position = position
 	bullet.life = 2.0
 	bullet.origin = global_position
 	bullet.delta_radius = BULLET_SPEED
 	bullet.delta_arc_length = BULLET_ANGULAR_SPEED
 	bullet.angle = ang
+	add_sibling(bullet)
