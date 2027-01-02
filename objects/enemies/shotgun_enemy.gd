@@ -55,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 
-func take_damage(dmg: int, hit_dir: Vector2) -> int:
+func take_damage(dmg: float, hit_dir: Vector2) -> int:
 	_hurt_shoot = true
 	return super.take_damage(dmg, hit_dir)
 

@@ -7,9 +7,9 @@ const BULLET_ANGULAR_SPEED: float = 50.0
 var _ang_offset := 0.0
 
 
-func take_damage(dmg: int, hit_dir: Vector2) -> int:
+func take_damage(dmg: float, hit_dir: Vector2) -> int:
 	var fire_timer := $FireTimer
-	if dmg > 0 and fire_timer.is_stopped():
+	if dmg > 0.0 and fire_timer.is_stopped():
 		fire_timer.start()
 		_on_fire_timer_timeout.call_deferred()
 	

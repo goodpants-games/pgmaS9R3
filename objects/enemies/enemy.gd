@@ -15,7 +15,7 @@ signal died
 ## [br]
 ## [b]Note:[/b] Always use [method take_damage] to decrease health, because the
 ## enemy won't register death if this field is modified directly.
-@export var health: int = 1
+@export var health: float = 1.0
 ## The force of the knockback applied when the enemy takes damage.
 @export var knockback_force: float = 20.0
 ## The decay multiplier of the knockback velocity. The knockback velocity vector
@@ -66,11 +66,11 @@ func _physics_process(delta: float) -> void:
 ## Decrease [member health] by the [param dmg], applying knockback in the
 ## direction and magnitude of [param hit_dir] (if its length is non-zero). If
 ## health hits 0, the enemy dies. Returns the new amount of health.
-func take_damage(dmg: int, hit_dir: Vector2) -> int:
+func take_damage(dmg: float, hit_dir: Vector2) -> int:
 	if hit_dir:
 		_knockback_vel += hit_dir * knockback_force
 	health -= dmg
-	if health <= 0:
+	if health <= 0.0:
 		_die()
 	return health
 
