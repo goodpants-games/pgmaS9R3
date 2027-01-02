@@ -43,7 +43,7 @@ func _ready() -> void:
 	_weapon = preload("res://objects/player_weapons/primary.gd").new()
 	add_child(_weapon)
 	
-	_alt_weapon = preload("res://objects/player_weapons/burst.gd").new()
+	_alt_weapon = preload("res://objects/player_weapons/flamethrower.gd").new()
 	add_child(_alt_weapon)
 
 
@@ -112,11 +112,10 @@ func _physics_process(delta: float) -> void:
 	_move_and_slide_with_restitution(delta, boost_collision_restitution)
 	
 	# Pew pew pew
-	if _is_fire_trigger_active(_weapon, "fire"):
-		_weapon.fire(aim_dir)
-	
 	if _alt_weapon and _is_fire_trigger_active(_alt_weapon, "fire2"):
 		_alt_weapon.fire(aim_dir)
+	elif _is_fire_trigger_active(_weapon, "fire"):
+		_weapon.fire(aim_dir)
 	
 	# Update aim direction display.
 	if aim_dir:
